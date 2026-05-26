@@ -8,80 +8,80 @@ DU de Langue et Cultures Brésilienne et Portugaise · Université Jean Moulin L
 
 ## MENÇÃO DE AUTORIA E LICENÇA
 
-### 1. Autoria
 
-Esta ferramenta – código, interface, arquitetura conceitual e base de dados curricular – foi desenvolvida por **Teurra Fernandes Vailatti**, Leitora Guimarães Rosa (Instituto Guimarães Rosa / Ministério das Relações Exteriores do Brasil), no Département d'Études Lusophones da Université Jean Moulin Lyon 3, entre 2024 e 2026.
 
-A ferramenta integra duas camadas inseparáveis: o software (HTML, CSS, JavaScript) e a arquitetura curricular (o sistema das seis dimensões, os eixos transversais, a categorização dos recursos linguísticos, a base de itens "biblioteca de conteúdos" e o sistema de afinidades).
+ ### 1. Autoria
 
----
+ Esta ferramenta – código, interface, arquitetura conceitual e base de dados – foi desenvolvida por **Teurra Fernandes Vailatti** (Programa Leitorados Guimarães Rosa / Ministério das Relações Exteriores do Brasil), no Département d'Études Lusophones da Université Jean Moulin Lyon 3, entre 2024 e 2026.
 
-### 2. Como você pode usar esta ferramenta
+ A ferramenta integra duas camadas: o software (HTML, CSS, JavaScript) e a arquitetura curricular (o sistema das seis dimensões, os eixos transversais, a categorização dos recursos linguísticos, a base de itens da "biblioteca de conteúdos" e o sistema de afinidades).
 
-A ferramenta está disponível sob licença **Creative Commons BY-NC-ND 4.0**. Isso significa:
+ ### 2. Como você pode usar esta ferramenta
 
-**Você pode:**
+ A ferramenta está disponível sob licença Creative Commons BY-NC-ND 4.0. Isso significa que:
 
-— usar a ferramenta nas suas aulas e atividades pedagógicas, sem restrições;  
-— compartilhar com colegas docentes, desde que com menção de autoria;  
-— apresentar e demonstrar a ferramenta em eventos acadêmicos, workshops e formações não remuneradas;  
-— citar e referenciar em artigos, comunicações, teses e trabalhos científicos, com atribuição à autora.
+ **Você pode:**
 
-**Você precisa de autorização se quiser:**
+ —  usar a ferramenta nas suas aulas e atividades pedagógicas, sem restrições;
 
-— modificar a ferramenta (adaptar para outro idioma, mudar a estrutura, alterar categorias);  
-— criar uma versão derivada ou incorporar partes dela em outro material ou plataforma;  
-— usar a ferramenta em contextos comerciais (cursos pagos, consultoria, edição);  
-— redistribuir versões alteradas, mesmo sem fins comerciais.
+ —  compartilhar com colegas docentes, desde que com menção de autoria;
 
-Texto completo da licença: [creativecommons.org/licenses/by-nc-nd/4.0](https://creativecommons.org/licenses/by-nc-nd/4.0)
+ —  apresentar a ferramenta em eventos acadêmicos, workshops e formações não remuneradas;
 
-[![CC BY-NC-ND 4.0](https://licensebuttons.net/l/by-nc-nd/4.0/88x31.png)](https://creativecommons.org/licenses/by-nc-nd/4.0/)
+ —  citar e referenciar em artigos, comunicações, teses e trabalhos científicos, com atribuição à autora.
 
----
+ **Você precisa de autorização se quiser:**
 
-### 3. Publicação e transparência
+ —  modificar a ferramenta (adaptar para outro idioma, mudar a estrutura, alterar categorias);
 
-O código-fonte completo está publicado em repositório GitHub público: https://github.com/teurravailatti/organizador-progressao-curricular
+ —  criar uma versão derivada ou incorporar partes dela em outro material ou plataforma;
 
-Cada versão fica registrada com data e identificador criptográfico, formando um histórico verificável da evolução da ferramenta. A publicação do código não muda a licença – a ferramenta continua protegida nos termos acima.
+ —  usar a ferramenta em contextos comerciais (cursos pagos, consultoria, edição);
 
----
+ —  redistribuir versões alteradas, mesmo sem fins comerciais.
 
-### 4. Contexto institucional
+ Texto completo da licença: creativecommons.org/licenses/by-nc-nd/4.0
 
-A ferramenta foi criada no contexto do leitorado, mas não é uma encomenda institucional – foi desenvolvida por iniciativa própria da autora. O DU de Lyon 3 e o IGR/MRE têm permissão para usar e difundir a ferramenta em suas atividades pedagógicas e institucionais, sempre com menção de autoria.
+ ### 3. Publicação e transparência
 
----
+ O código-fonte completo está publicado em repositório GitHub público: https://github.com/teurravailatti/organizador-progressao-curricular
 
-### 5. Direitos reservados pela autora
+ Cada versão fica registrada com data e identificador criptográfico, formando um histórico verificável da evolução da ferramenta. A publicação do código não muda a licença – a ferramenta continua protegida nos termos acima.
 
-A autora conserva os direitos de:
+ ### 4. Contexto institucional
 
-— publicar sobre a ferramenta em revistas acadêmicas, livros ou capítulos;  
-— adaptar a ferramenta para outros contextos, instituições ou idiomas;  
-— licenciar a ferramenta em condições específicas a terceiros;  
-— decidir sobre eventuais usos comerciais futuros.
+ A ferramenta foi criada no contexto do leitorado, mas não é uma encomenda institucional – foi desenvolvida por iniciativa própria da autora. O Département d'Études Lusophones de Lyon 3 e o IGR/MRE têm permissão para usar e difundir a ferramenta em suas atividades pedagógicas e institucionais, sempre com menção de autoria.
 
----
+ ### 5. Direitos reservados pela autora
 
-### 6. Como citar
+ A autora conserva os direitos de:
 
-Se você usar a ferramenta em suas aulas, comunicações ou publicações, cite da seguinte forma:
+ —  publicar sobre a ferramenta em revistas acadêmicas, livros ou capítulos;
 
-> VAILATTI, Teurra Fernandes. **Organizador de Progressão Curricular: ferramenta digital de articulação curricular para o ensino de português como língua estrangeira.** Lyon: Leitorado Guimarães Rosa, Université Jean Moulin Lyon 3, 2024–2026. Disponível sob licença CC BY-NC-ND 4.0.
+ —  adaptar a ferramenta para outros contextos, instituições ou idiomas;
 
----
+ —  licenciar a ferramenta em condições específicas a terceiros;
 
-### 7. Contato para autorizações
+ —  decidir sobre eventuais usos comerciais futuros.
 
-Se você quiser adaptar a ferramenta, criar uma versão derivada ou usá-la em contextos não cobertos pela licença, entre em contato diretamente: **teurra.fernandes-vailatti@univ-lyon3.fr**
+ ### 6. Como citar
 
-Pedidos de adaptação para outros leitorados, instituições ou contextos de ensino são bem-vindos – geralmente é possível encontrar uma solução colaborativa.
+ Se você usar a ferramenta em suas aulas, comunicações ou publicações, cite da seguinte forma:
 
----
+ VAILATTI, Teurra Fernandes. Organizador de Progressão Curricular: ferramenta digital de planejamento docente para o ensino de português como língua estrangeira. Lyon: Leitorado Guimarães Rosa, Université Jean Moulin Lyon 3, 2026. Disponível em: https://github.com/teurravailatti/organizador-progressao-curricular. Acesso em: [data].
 
-*Lyon, 04 de maio de 2026.*
 
-**Teurra Fernandes Vailatti**  
-Autora
+
+  ### 7. Contato para autorizações
+
+  Se você quiser adaptar a ferramenta, criar uma versão derivada ou usá-la em contextos não cobertos pela licença, entre em contato diretamente: teurra.fernandes-vailatti@univ-lyon3.fr
+
+  Pedidos de adaptação para outros leitorados, instituições ou contextos de ensino são bem-vindos – geralmente é possível encontrar uma solução colaborativa.
+
+
+
+   Lyon, 04 de maio de 2026.
+
+
+
+   Teurra Fernandes Vailatti
