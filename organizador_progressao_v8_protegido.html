@@ -1,0 +1,4179 @@
+<!DOCTYPE html>
+<!--
+================================================================================
+  ORGANIZADOR DE PROGRESSÃO CURRICULAR · v8.12
+  DU de Langue et Cultures Brésilienne et Portugaise
+  Université Jean Moulin Lyon 3 · Département d'Études Lusophones
+
+  © 2026 Teurra Fernandes Vailatti. Todos os direitos reservados.
+
+  AUTORIA E CONCEPÇÃO
+  Concepção pedagógica, arquitetura curricular, design de interface
+  e desenvolvimento: Teurra Fernandes Vailatti, Leitora Guimarães Rosa
+  (Instituto Guimarães Rosa / Ministério das Relações Exteriores do Brasil),
+  Université Jean Moulin Lyon 3, 2024–2026.
+
+  NATUREZA DA OBRA
+  Esta ferramenta constitui obra intelectual original protegida, integrando
+  duas camadas indissociáveis: (i) software original (HTML, CSS, JavaScript)
+  e (ii) arquitetura conceitual e curricular original, incluindo a
+  categorização E/A/S (essencial / ampliação / sensibilização), o sistema
+  das seis dimensões pedagógicas, a tipologia dos eixos transversais,
+  a base de dados de itens curriculares e o sistema de afinidades temáticas.
+
+  LICENÇA
+  Esta obra é disponibilizada sob licença Creative Commons
+  Atribuição-NãoComercial-SemDerivações 4.0 Internacional (CC BY-NC-ND 4.0).
+  https://creativecommons.org/licenses/by-nc-nd/4.0/deed.pt_BR
+
+  Sob esta licença, é permitido:
+    — usar a ferramenta em contexto pedagógico não comercial;
+    — citá-la e referenciá-la em trabalhos acadêmicos, com atribuição plena.
+
+  Não é permitido, sem autorização expressa e por escrito da autora:
+    — modificar, adaptar ou criar obras derivadas;
+    — redistribuir versões alteradas;
+    — utilizar a ferramenta ou seus componentes para fins comerciais;
+    — incorporá-la, total ou parcialmente, em outros softwares, plataformas
+      ou materiais didáticos editoriais.
+
+  RESERVA DE DIREITOS DE EXPLORAÇÃO
+  A autora conserva integralmente os direitos morais e patrimoniais sobre
+  esta obra, incluindo os direitos de publicação, edição, adaptação,
+  tradução, licenciamento e exploração comercial, em qualquer suporte e
+  por qualquer meio, conhecido ou por conhecer.
+
+  CITAÇÃO ACADÊMICA RECOMENDADA
+  VAILATTI, Teurra Fernandes. Organizador de Progressão Curricular:
+  ferramenta digital de articulação curricular para o ensino de português
+  como língua estrangeira. Lyon: Leitorado Guimarães Rosa, Université
+  Jean Moulin Lyon 3, 2024–2026.
+
+  CONTATO PARA AUTORIZAÇÕES
+  Autorizações e contato: consultar a identificação institucional da autora.
+================================================================================
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Organizador da Progressão A1.1 — Leitorado Guimarães Rosa · v8.12</title>
+<meta name="author" content="Teurra Fernandes Vailatti">
+<meta name="copyright" content="© 2026 Teurra Fernandes Vailatti. Todos os direitos reservados.">
+<meta name="description" content="Organizador de Progressão Curricular v8.12 do DU de Langue et Cultures Brésilienne et Portugaise — Leitorado Guimarães Rosa (IGR/MRE), Université Jean Moulin Lyon 3.">
+<meta name="license" content="CC BY-NC-ND 4.0">
+<meta name="dcterms.creator" content="Teurra Fernandes Vailatti">
+<meta name="dcterms.rights" content="© 2026 Teurra Fernandes Vailatti">
+<meta name="dcterms.rightsHolder" content="Teurra Fernandes Vailatti">
+<meta name="dcterms.license" content="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --c-verde:    #1C4A35;
+  --c-dourado:  #C9A03A;
+  --c-azul:     #1A3D6B;
+  --c-violeta:  #5A1D7A;
+  --c-ocre:     #7A3A00;
+  --c-prag:     #2A5A4A;
+  --c-fon:      #3A1A5A;
+  --c-autonomo: #8A3F32;
+  --c-tinta:    #2A2A2A;
+  --c-muted:    #6B6B6B;
+  --c-linha:    #E0E0E0;
+  --c-papel:    #FFFFFF;
+  --c-fundo:    #F5F4F1;
+  --c-match-bg: #DFECD4;
+  --c-match-br: #7FAA57;
+  --c-amber-bg: #FAEEC2;
+  --c-amber-br: #D9B04A;
+  --c-aula-focus: #FFF8E5;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 10pt;
+  color: var(--c-tinta);
+  background: var(--c-fundo);
+  min-height: 100vh;
+}
+
+/* ==== CABEÇALHO ==== */
+.topbar {
+  background: var(--c-verde);
+  color: white;
+  padding: 14px 22px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 3px solid var(--c-dourado);
+}
+.top-code {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28pt;
+  font-weight: 700;
+  color: var(--c-dourado);
+  line-height: 1;
+}
+.top-titulo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15pt;
+  font-weight: 600;
+  color: white;
+  line-height: 1.15;
+}
+.top-subtitulo {
+  font-size: 8pt;
+  color: rgba(255,255,255,0.7);
+  margin-top: 3px;
+  letter-spacing: 0.04em;
+}
+.top-acoes { display: flex; gap: 8px; }
+.btn-top {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 8pt;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 7px 12px;
+  border-radius: 3px;
+  border: 1px solid rgba(255,255,255,0.35);
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-top:hover { background: rgba(255,255,255,0.12); border-color: var(--c-dourado); color: var(--c-dourado); }
+.btn-top:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  background: transparent;
+  border-color: rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.55);
+}
+
+
+/* ==== BARRA DE INSTRUÇÕES ==== */
+.instrucoes {
+  background: #EAF3EE;
+  border-left: 3px solid var(--c-verde);
+  padding: 10px 22px;
+  font-size: 8.8pt;
+  color: #2A3A30;
+  line-height: 1.55;
+}
+.instrucoes strong { font-weight: 600; color: var(--c-verde); }
+.instrucoes .inline-badge {
+  display: inline-block;
+  background: var(--c-match-bg);
+  color: #3A5A22;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-weight: 500;
+  font-size: 8.2pt;
+}
+
+/* ==== ABAS DE MÓDULOS ==== */
+.abas-modulos {
+  background: white;
+  border-bottom: 1px solid var(--c-linha);
+  padding: 0 22px;
+}
+.abas-wrap {
+  display: flex;
+  gap: 20px;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+.abas-grupo {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 6px 0;
+}
+.abas-grupo-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 11pt;
+  font-weight: 700;
+  color: var(--c-verde);
+  margin-right: 8px;
+  letter-spacing: 0.05em;
+}
+.abas-grupo.abas-futuro .abas-grupo-label { color: #B8B3A8; }
+.aba {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 9pt;
+  padding: 6px 14px;
+  border: 1px solid var(--c-linha);
+  background: white;
+  color: var(--c-muted);
+  cursor: pointer;
+  border-radius: 3px;
+  margin-right: 3px;
+  transition: all 0.15s;
+  letter-spacing: 0.02em;
+  position: relative;
+}
+.aba:hover:not(:disabled) {
+  background: #F5F3EE;
+  color: var(--c-verde);
+  border-color: #C9BDA0;
+}
+.aba.ativa {
+  background: var(--c-verde);
+  color: white;
+  border-color: var(--c-verde);
+  box-shadow: 0 1px 3px rgba(28,74,53,0.2);
+}
+.aba.ativa::after {
+  content: '';
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid var(--c-verde);
+}
+.aba-futura {
+  opacity: 0.45;
+  cursor: not-allowed;
+  font-style: italic;
+  background: #FAF9F6;
+}
+.aba-futura::before {
+  content: '·';
+  font-size: 14pt;
+  margin-right: 2px;
+  vertical-align: middle;
+}
+
+/* ==== LAYOUT ==== */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(300px, 332px) minmax(0, 1fr);
+  gap: 0;
+  min-height: calc(100vh - 115px);
+  width: 100%;
+}
+
+/* ==== BIBLIOTECA ==== */
+.biblioteca {
+  background: #FFFFFF;
+  border-right: 1px solid #D9D7D0;
+  padding: 18px 16px 40px;
+  overflow-y: auto;
+  max-height: calc(100vh - 115px);
+  position: sticky;
+  top: 0;
+  box-shadow: 5px 0 18px rgba(28, 42, 34, 0.035);
+  z-index: 2;
+}
+.bib-titulo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14pt;
+  font-weight: 600;
+  color: var(--c-verde);
+  margin-bottom: 3px;
+}
+.bib-sub {
+  font-size: 8pt;
+  color: var(--c-muted);
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+.bib-busca {
+  width: 100%;
+  padding: 6px 9px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9pt;
+  border: 1px solid var(--c-linha);
+  border-radius: 3px;
+  margin-bottom: 12px;
+}
+.bib-busca:focus { outline: 1px solid var(--c-verde); border-color: var(--c-verde); }
+
+.categoria {
+  margin-bottom: 14px;
+  border: 1px solid var(--c-linha);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.cat-header {
+  padding: 7px 10px 6px;
+  font-size: 7pt;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+.cat-header::before {
+  content: '';
+  display: inline-block;
+  width: 14px;
+  height: 1.5px;
+  background: currentColor;
+  margin-right: 6px;
+  opacity: 0.7;
+}
+.cat-header .chev { font-size: 10pt; opacity: 0.5; transition: transform 0.2s; }
+.categoria.fechada .chev { transform: rotate(-90deg); }
+.categoria.fechada .cat-body { display: none; }
+
+.cat-autonomo .cat-header { color: var(--c-autonomo); background: #F7ECE8; border-bottom: 1px solid #EAD4CD; }
+.cat-prop .cat-header   { color: var(--c-azul); background: #EAEEF5; border-bottom: 1px solid #DCE4F0; }
+.cat-genre .cat-header  { color: var(--c-violeta); background: #F3EAF5; border-bottom: 1px solid #E8D8ED; }
+.cat-lexico .cat-header { color: var(--c-ocre); background: #F5EFE5; border-bottom: 1px solid #ECDFCF; }
+.cat-prag .cat-header   { color: var(--c-prag); background: #E8F0EC; border-bottom: 1px solid #D5E3DA; }
+.cat-fon .cat-header    { color: var(--c-fon); background: #EFEAF5; border-bottom: 1px solid #DDD2EB; }
+
+.cat-body { padding: 6px 8px 8px; background: #FDFCFA; }
+
+.fon-subgroup {
+  font-size: 6.4pt;
+  font-weight: 500;
+  color: var(--c-fon);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 7px 2px 3px;
+}
+
+/* ==== ITEM ARRASTÁVEL ==== */
+.item {
+  background: white;
+  border: 1px solid var(--c-linha);
+  border-left: 3px solid var(--c-linha);
+  padding: 5px 8px 5px 9px;
+  margin: 3px 0;
+  font-size: 8.5pt;
+  line-height: 1.35;
+  border-radius: 3px;
+  cursor: grab;
+  user-select: none;
+  transition: all 0.15s;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+.item:active { cursor: grabbing; }
+.item:hover { box-shadow: 0 2px 6px rgba(0,0,0,0.08); transform: translateY(-1px); }
+.item .tag-inline {
+  font-size: 6pt;
+  font-weight: 500;
+  padding: 1px 4px;
+  border-radius: 2px;
+  margin-right: 4px;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.item .tag-inline.te { background: #D8EDE2; color: #1C4A35; }
+.item .tag-inline.ta { background: #D5E3F0; color: #1A3D6B; }
+.item .tag-inline.ts { background: #F0E2D5; color: #6B3A1A; }
+.item .it-label {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.item em { font-style: italic; color: #555; }
+
+.item.cat-autonomo { border-left-color: var(--c-autonomo); background: #FFFDFC; }
+.item.cat-prop   { border-left-color: var(--c-azul); }
+.item.cat-genre  { border-left-color: var(--c-violeta); }
+.item.cat-lexico { border-left-color: var(--c-ocre); }
+.item.cat-prag   { border-left-color: var(--c-prag); }
+.item.cat-fon    { border-left-color: var(--c-fon); }
+
+.item.match {
+  background: var(--c-match-bg);
+  border-color: var(--c-match-br);
+  box-shadow: 0 0 0 1px var(--c-match-br);
+}
+.item.match-amber {
+  background: var(--c-amber-bg);
+  border-color: var(--c-amber-br);
+  box-shadow: 0 0 0 1px var(--c-amber-br);
+}
+/* Se os dois estados coexistirem, verde (mobilização) prevalece */
+.item.match.match-amber {
+  background: var(--c-match-bg);
+  border-color: var(--c-match-br);
+  box-shadow: 0 0 0 1px var(--c-match-br);
+}
+.item.hidden-search { display: none; }
+.item.dragging { opacity: 0.4; }
+/* Item clicado — epicentro dos destaques, persistente */
+.item.selecionado {
+  box-shadow: 0 0 0 2px var(--c-dourado), 0 2px 8px rgba(201,160,58,0.25);
+  background: #FFF9E8;
+  position: relative;
+  z-index: 2;
+}
+.item.selecionado::after {
+  content: '◆';
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--c-dourado);
+  font-size: 7pt;
+  opacity: 0.8;
+}
+.item.selecionado.in-aula::after { right: 22px; }
+.item .del-btn {
+  display: none;
+  position: absolute;
+  right: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: var(--c-muted);
+  cursor: pointer;
+  font-size: 12pt;
+  padding: 0 4px;
+  line-height: 1;
+}
+.item.in-aula .del-btn { display: block; }
+.item .del-btn:hover { color: #A33; }
+
+.bib-esgotada {
+  padding: 9px 8px;
+  margin: 2px 0 6px;
+  border: 1px dashed #D8D5CC;
+  border-radius: 3px;
+  background: #F8F7F3;
+  color: #8A867D;
+  font-size: 7.8pt;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.add-custom {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+  padding: 0 2px;
+}
+.add-custom input {
+  min-width: 0;
+  flex: 1;
+  padding: 5px 7px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 7.8pt;
+  color: var(--c-tinta);
+  background: white;
+  border: 1px dashed #BDB8AE;
+  border-radius: 3px;
+}
+.add-custom input:focus {
+  outline: 2px solid rgba(201,160,58,0.4);
+  border-color: var(--c-dourado);
+}
+.add-custom button {
+  flex-shrink: 0;
+  padding: 5px 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 7.4pt;
+  font-weight: 600;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  background: white;
+  cursor: pointer;
+  color: inherit;
+}
+.add-custom button:hover,
+.add-custom button:focus-visible {
+  background: currentColor;
+  color: white;
+  outline: 2px solid var(--c-dourado);
+  outline-offset: 1px;
+}
+.item.custom-biblioteca { padding-right: 28px; }
+.item.custom-biblioteca .custom-marker { margin-right: 0; }
+.item.custom-biblioteca.selecionado::after { right: 25px; }
+
+/* ==== ÁREA CENTRAL / GRADE ==== */
+.grade-area {
+  min-width: 0;
+  padding: 22px 24px 44px;
+  overflow: hidden;
+}
+.grade-titulo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14pt;
+  font-weight: 600;
+  color: var(--c-verde);
+  margin-bottom: 3px;
+}
+.grade-sub {
+  font-size: 8.5pt;
+  color: var(--c-muted);
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+.grade-viewport {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  border: 1px solid #D8D6CF;
+  border-radius: 8px;
+  background: var(--c-linha);
+  box-shadow: 0 5px 18px rgba(28, 42, 34, 0.07);
+  scrollbar-gutter: stable;
+}
+.grade-viewport::-webkit-scrollbar { height: 10px; }
+.grade-viewport::-webkit-scrollbar-track { background: #EEECE6; }
+.grade-viewport::-webkit-scrollbar-thumb { background: #BDB8AE; border-radius: 999px; border: 2px solid #EEECE6; }
+
+.grade-tabela {
+  display: grid;
+  grid-template-columns: 64px minmax(330px, 1fr) minmax(330px, 1fr);
+  gap: 1px;
+  width: 100%;
+  min-width: 760px;
+  background: var(--c-linha);
+  border: 0;
+  border-radius: 8px;
+  overflow: visible;
+}
+.grade-head {
+  background: var(--c-verde);
+  color: white;
+  padding: 12px 14px;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 11.5pt;
+  line-height: 1.15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-width: 0;
+}
+.grade-head.col-num {
+  position: sticky;
+  left: 0;
+  z-index: 6;
+  background: #143727;
+  font-size: 7.8pt;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-family: 'DM Sans', sans-serif;
+  box-shadow: 2px 0 0 rgba(255,255,255,0.18);
+}
+.grade-head.col-clc, .grade-head.col-plc { flex-direction: column; gap: 2px; }
+.grade-head small {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  font-size: 7.5pt;
+  color: rgba(255,255,255,0.75);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.aula-num {
+  position: sticky;
+  left: 0;
+  z-index: 4;
+  background: #F8F7F3;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 13px 4px;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: 15pt;
+  color: var(--c-verde);
+  border-right: 1px solid #D7D4CC;
+  box-shadow: 3px 0 7px rgba(28, 42, 34, 0.06);
+}
+.aula-num span {
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 6.5pt;
+  color: var(--c-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.aula {
+  min-width: 0;
+  background: white;
+  padding: 10px 11px 12px;
+  min-height: 110px;
+  transition: background 0.15s, box-shadow 0.15s;
+  cursor: pointer;
+  position: relative;
+}
+.aula:hover { background: #FAFAF6; }
+.aula.focada { background: var(--c-aula-focus); box-shadow: inset 0 0 0 2px var(--c-dourado); }
+.aula.drop-active { background: #F0F7EC; box-shadow: inset 0 0 0 2px var(--c-match-br); }
+.aula-placeholder {
+  font-size: 8pt;
+  color: #B8B3A8;
+  font-style: italic;
+  padding: 6px 0;
+  text-align: center;
+}
+
+.aula-secoes {
+  display: grid;
+  gap: 7px;
+}
+.aula-secao {
+  min-width: 0;
+  min-height: 42px;
+  border: 1px solid #E2E0D9;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.82);
+  overflow: hidden;
+}
+.aula-secao-header {
+  padding: 5px 8px 4px;
+  font-size: 6.8pt;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.085em;
+  border-bottom: 1px solid #E8E5DE;
+}
+.aula-secao-items { min-width: 0; padding: 4px 6px 6px; }
+.aula-secao-vazia {
+  padding: 4px 2px 3px;
+  color: #AAA59B;
+  font-size: 7.1pt;
+  font-style: italic;
+  text-align: center;
+}
+.aula-secao-prop .aula-secao-header { color: var(--c-azul); background: #F1F4F8; }
+.aula-secao-genre .aula-secao-header { color: var(--c-violeta); background: #F7F1F8; }
+.aula-secao-recursos .aula-secao-header { color: var(--c-prag); background: #F0F5F2; }
+.aula.drop-active .aula-secao { border-color: var(--c-match-br); }
+
+.aula.aula-autonoma-ativa {
+  background: #FFFBF8;
+}
+.aula-autonoma-card {
+  min-height: 118px;
+  border: 1px solid #E3C8BE;
+  border-left: 4px solid var(--c-autonomo);
+  border-radius: 7px;
+  background: linear-gradient(135deg, #FFFDFC 0%, #F8EEEA 100%);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 9px;
+}
+.aula-autonoma-titulo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 12pt;
+  font-weight: 700;
+  color: var(--c-autonomo);
+  letter-spacing: 0.02em;
+}
+.aula-autonoma-card .item {
+  margin: 0;
+  padding: 9px 30px 9px 11px;
+  font-size: 9.3pt;
+  font-weight: 500;
+  border-color: #DDBFB5;
+  box-shadow: 0 2px 7px rgba(92, 49, 39, 0.08);
+}
+.aula-autonoma-nota {
+  font-size: 7.5pt;
+  line-height: 1.45;
+  color: #795F57;
+}
+.btn-sugerir:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+
+/* ==== CONTEXTO DO MÓDULO ==== */
+.modulo-contexto {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.72fr) minmax(240px, 1.5fr) minmax(180px, 1fr);
+  gap: 1px;
+  background: var(--c-linha);
+  border: 1px solid #D8D6CF;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 12px rgba(28, 42, 34, 0.045);
+}
+.modulo-contexto-bloco {
+  background: white;
+  padding: 10px 12px;
+  min-height: 66px;
+}
+.modulo-contexto-label {
+  display: block;
+  font-size: 6.7pt;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: var(--c-muted);
+  margin-bottom: 4px;
+}
+.modulo-contexto-valor {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 11.5pt;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--c-verde);
+}
+.modulo-contexto-percurso {
+  color: var(--c-dourado);
+  text-transform: lowercase;
+}
+
+/* ==== CONTROLES DA AULA ==== */
+.aula-tools {
+  display: flex;
+  justify-content: flex-end;
+  margin: -2px -2px 5px 0;
+}
+.btn-sugerir {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 6.8pt;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid #D7C99E;
+  background: #FFF9E8;
+  color: #6E5517;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+}
+.btn-sugerir:hover,
+.btn-sugerir:focus-visible {
+  background: #F8EDC7;
+  border-color: var(--c-dourado);
+  outline: none;
+}
+.custom-marker {
+  flex-shrink: 0;
+  font-size: 6.3pt;
+  color: #8B857A;
+  font-style: italic;
+  margin: 1px 17px 0 3px;
+}
+.item:focus-visible,
+.cat-header:focus-visible {
+  outline: 2px solid var(--c-dourado);
+  outline-offset: 2px;
+}
+
+
+/* ==== CONTROLE DE PARES ==== */
+.aula-num { flex-direction: column; gap: 4px; }
+.btn-par {
+  width: 42px;
+  padding: 4px 3px;
+  border: 1px solid #D7C99E;
+  border-radius: 999px;
+  background: #FFF9E8;
+  color: #6E5517;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 5.8pt;
+  font-weight: 600;
+  line-height: 1.15;
+  cursor: pointer;
+}
+.btn-par:hover,
+.btn-par:focus-visible { background: #F8EDC7; border-color: var(--c-dourado); outline: none; }
+
+/* ==== FOOTER ==== */
+.footer-pagina {
+  background: var(--c-verde);
+  color: rgba(255,255,255,0.8);
+  padding: 12px 22px;
+  font-size: 7.5pt;
+  line-height: 1.6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 2px solid var(--c-dourado);
+}
+.footer-r {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 9pt;
+  color: var(--c-dourado);
+}
+.footer-autoria {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 8.5pt;
+  color: var(--c-dourado);
+  letter-spacing: 0.02em;
+  display: inline-block;
+  margin-top: 2px;
+}
+.footer-copyright {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 7pt;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 0.03em;
+  display: inline-block;
+  margin-top: 3px;
+}
+.footer-copyright a {
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(255,255,255,0.4);
+}
+.footer-copyright a:hover {
+  color: var(--c-dourado);
+  border-bottom-color: var(--c-dourado);
+}
+
+/* Scrollbars discretas */
+.biblioteca::-webkit-scrollbar { width: 8px; }
+.biblioteca::-webkit-scrollbar-track { background: transparent; }
+.biblioteca::-webkit-scrollbar-thumb { background: #CFCABE; border-radius: 4px; }
+
+/* Modal de confirmação simples */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--c-verde);
+  color: white;
+  padding: 10px 16px;
+  border-radius: 4px;
+  font-size: 9pt;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.25s;
+  pointer-events: none;
+  z-index: 1000;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+
+/* ==== ESCOLHA DO TIPO DE AULA ==== */
+.tipo-aula-dialog {
+  width: min(520px, calc(100vw - 32px));
+  border: 1px solid #D8D4C8;
+  border-radius: 10px;
+  padding: 0;
+  color: var(--c-tinta);
+  background: white;
+  box-shadow: 0 18px 55px rgba(0,0,0,0.24);
+}
+.tipo-aula-dialog::backdrop { background: rgba(20,35,28,0.48); }
+.tipo-aula-dialog-inner { padding: 22px; }
+.tipo-aula-dialog h2 {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--c-verde);
+  font-size: 19pt;
+  margin-bottom: 5px;
+}
+.tipo-aula-dialog p { color: var(--c-muted); line-height: 1.5; margin-bottom: 16px; }
+.tipo-aula-opcoes { display: grid; gap: 9px; }
+.tipo-aula-opcao {
+  text-align: left;
+  border: 1px solid var(--c-linha);
+  border-radius: 7px;
+  background: #FFF;
+  padding: 12px 14px;
+  cursor: pointer;
+  font: 500 9.2pt 'DM Sans', sans-serif;
+  color: var(--c-tinta);
+  transition: border-color .15s, background .15s, transform .15s;
+}
+.tipo-aula-opcao:hover:not(:disabled), .tipo-aula-opcao:focus-visible:not(:disabled) {
+  border-color: var(--c-verde);
+  background: #F4F8F5;
+  transform: translateY(-1px);
+  outline: none;
+}
+.tipo-aula-opcao strong { display: block; color: var(--c-verde); margin-bottom: 3px; }
+.tipo-aula-opcao span { display: block; font-weight: 300; color: var(--c-muted); line-height: 1.4; }
+.tipo-aula-opcao.autonoma strong { color: var(--c-autonomo); }
+.tipo-aula-opcao:disabled { opacity: .42; cursor: not-allowed; }
+.tipo-aula-dialog-footer { display: flex; justify-content: flex-end; margin-top: 14px; }
+.tipo-aula-cancelar {
+  border: 0; background: transparent; color: var(--c-muted); cursor: pointer;
+  font: 500 8.5pt 'DM Sans', sans-serif; padding: 6px 4px;
+}
+
+@media (max-width: 1100px) {
+  .layout { grid-template-columns: minmax(285px, 300px) minmax(0, 1fr); }
+  .grade-area { padding-left: 16px; padding-right: 16px; }
+  .grade-tabela { grid-template-columns: 62px minmax(320px, 1fr) minmax(320px, 1fr); min-width: 730px; }
+}
+
+
+@media (max-width: 900px) {
+  .topbar { grid-template-columns: auto 1fr; }
+  .top-acoes { grid-column: 1 / -1; flex-wrap: wrap; }
+  .layout { display: block; }
+  .biblioteca {
+    position: static;
+    max-height: none;
+    border-right: 0;
+    border-bottom: 1px solid var(--c-linha);
+    box-shadow: none;
+  }
+  .modulo-contexto { grid-template-columns: 1fr; }
+  .grade-area { padding: 16px 12px 32px; }
+  .grade-tabela { min-width: 720px; }
+}
+
+@page { size: A4 landscape; margin: 9mm; }
+@media print {
+  body { background: white; font-size: 8pt; }
+  .topbar {
+    padding: 7px 10px;
+    border-bottom-width: 2px;
+    grid-template-columns: 70px 1fr;
+  }
+  .top-code { font-size: 20pt; }
+  .top-titulo { font-size: 12pt; }
+  .top-acoes,
+  .abas-modulos,
+  .instrucoes,
+  .biblioteca,
+  .btn-sugerir,
+  .btn-par,
+  .toast { display: none !important; }
+  .layout { display: block; min-height: auto; }
+  .grade-area { padding: 8px 0 0; overflow: visible; }
+  .grade-viewport { overflow: visible; border: 0; border-radius: 0; box-shadow: none; }
+  .grade-titulo { font-size: 12pt; }
+  .grade-sub { margin-bottom: 7px; }
+  .modulo-contexto { margin-bottom: 8px; }
+  .modulo-contexto-bloco { min-height: 0; padding: 6px 8px; }
+  .modulo-contexto-valor { font-size: 9pt; }
+  .grade-tabela {
+    grid-template-columns: 38px 1fr 1fr;
+    min-width: 0;
+    gap: 1px;
+    overflow: visible;
+    border-radius: 0;
+  }
+  .grade-head { padding: 5px 7px; font-size: 9pt; }
+  .grade-head.col-num { position: static; box-shadow: none; }
+  .aula-num { position: static; padding: 6px 0; font-size: 11pt; box-shadow: none; }
+  .aula { min-height: 0; padding: 4px 5px; break-inside: avoid; }
+  .aula-secoes { gap: 3px; }
+  .aula-secao { min-height: 0; break-inside: avoid; }
+  .aula-secao-header { padding: 2px 4px; font-size: 5.7pt; }
+  .aula-secao-items { padding: 1px 3px 2px; }
+  .aula-secao-vazia { padding: 2px; font-size: 5.8pt; }
+  .item {
+    padding: 3px 5px 3px 6px;
+    margin: 2px 0;
+    font-size: 6.7pt;
+    line-height: 1.22;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+  .item .del-btn,
+  .aula-autonoma-card { min-height: auto; padding: 8px; box-shadow: none; }
+  .item .edit-btn,
+  .custom-marker { display: none !important; }
+  .footer-pagina { margin-top: 6px; padding: 6px 10px; font-size: 6pt; }
+}
+
+
+/* ==== AJUSTES DE LAYOUT · v8.12 ==== */
+html, body { max-width: 100%; overflow-x: hidden; }
+.layout {
+  grid-template-columns: 276px minmax(0, 1fr);
+  max-width: 100vw;
+  align-items: start;
+}
+.layout > * { min-width: 0; }
+.biblioteca {
+  padding: 16px 12px 36px;
+  max-height: calc(100vh - 108px);
+}
+.grade-area {
+  width: 100%;
+  max-width: 100%;
+  padding: 18px 16px 40px;
+  margin: 0;
+}
+.grade-viewport {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  scrollbar-gutter: auto;
+}
+.grade-tabela {
+  grid-template-columns: 56px minmax(280px, 1fr) minmax(280px, 1fr);
+  min-width: 620px;
+  width: 100%;
+}
+.aula-num { padding-left: 2px; padding-right: 2px; }
+.aula { padding: 9px 9px 11px; }
+.aula-secao-items { padding-left: 5px; padding-right: 5px; }
+
+@media (max-width: 1100px) {
+  .layout { grid-template-columns: 250px minmax(0, 1fr); }
+  .grade-area { padding-left: 12px; padding-right: 12px; }
+  .grade-tabela {
+    grid-template-columns: 54px minmax(270px, 1fr) minmax(270px, 1fr);
+    min-width: 594px;
+  }
+}
+
+@media (max-width: 920px) {
+  .layout { display: block; }
+  .biblioteca {
+    position: static;
+    max-height: none;
+    border-right: 0;
+    border-bottom: 1px solid var(--c-linha);
+  }
+  .grade-area { padding: 14px 10px 30px; }
+  .grade-tabela {
+    grid-template-columns: 54px minmax(300px, 1fr) minmax(300px, 1fr);
+    min-width: 654px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ==== CABEÇALHO ==== -->
+<div class="topbar">
+  <div class="top-code" id="top-code">A1.1</div>
+  <div>
+    <div class="top-titulo">Organizador de Progressão Curricular</div>
+    <div class="top-subtitulo" id="top-subtitulo">Primeiros contatos com o Brasil e os mundos lusófonos · 2 × 15h · 10 aulas por curso</div>
+  </div>
+  <div class="top-acoes">
+    <button class="btn-top" id="btn-desfazer" onclick="desfazer()" disabled title="Desfazer última alteração (Ctrl/Cmd+Z)">Desfazer</button>
+    <button class="btn-top" id="btn-refazer" onclick="refazer()" disabled title="Refazer alteração (Ctrl/Cmd+Shift+Z)">Refazer</button>
+    <button class="btn-top" onclick="exportarJSON()">Exportar</button>
+    <button class="btn-top" onclick="importarJSON()">Importar</button>
+    <button class="btn-top" onclick="imprimir()">Imprimir</button>
+    <button class="btn-top" onclick="resetarTudo()">Reiniciar</button>
+  </div>
+</div>
+
+<!-- ==== ABAS DE MÓDULOS ==== -->
+<div class="abas-modulos">
+  <div class="abas-wrap">
+    <div class="abas-grupo" id="abas-A1">
+      <span class="abas-grupo-label">A1</span>
+      <button class="aba" data-mod="A1.1" onclick="trocarModulo('A1.1')">A1.1</button>
+      <button class="aba" data-mod="A1.2" onclick="trocarModulo('A1.2')">A1.2</button>
+    </div>
+    <div class="abas-grupo" id="abas-A2">
+      <span class="abas-grupo-label">A2</span>
+      <button class="aba" data-mod="A2.1" onclick="trocarModulo('A2.1')">A2.1</button>
+      <button class="aba" data-mod="A2.2" onclick="trocarModulo('A2.2')">A2.2</button>
+    </div>
+    <div class="abas-grupo" id="abas-B1">
+      <span class="abas-grupo-label">B1</span>
+      <button class="aba" data-mod="B1.1" onclick="trocarModulo('B1.1')">B1.1</button>
+      <button class="aba" data-mod="B1.2" onclick="trocarModulo('B1.2')">B1.2</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==== INSTRUÇÕES ==== -->
+<div class="instrucoes">
+  <strong>Como usar:</strong> arraste conteúdos da biblioteca para as aulas. Cada item utilizado sai da biblioteca e volta quando é removido. O botão <strong>Sugerir</strong> permite aplicar a próxima combinação da matriz do módulo, inserir uma <strong>Avaliação</strong> ou inserir um <strong>Evento</strong>. O botão <strong>Par</strong> aplica simultaneamente as combinações de CLC e PLC, deslocando-as para a próxima linha livre quando necessário. Nos módulos A1.1 e B1.1, as afinidades seguem exclusivamente as matrizes definitivas.
+</div>
+
+<!-- ==== LAYOUT PRINCIPAL ==== -->
+<div class="layout">
+
+  <!-- BIBLIOTECA -->
+  <aside class="biblioteca">
+    <div class="bib-titulo">Biblioteca de conteúdos</div>
+    <div class="bib-sub" id="bib-sub">A1.1 · conteúdos ainda disponíveis</div>
+    <input type="text" class="bib-busca" id="busca" placeholder="Buscar conteúdo…">
+
+    <!-- Aulas autônomas -->
+    <div class="categoria cat-autonomo" data-cat="autonomo">
+      <div class="cat-header" role="button" tabindex="0" aria-expanded="true" onclick="toggleCat(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCat(this);}">
+        <span>Aulas autônomas</span>
+        <span class="chev">▾</span>
+      </div>
+      <div class="cat-body" id="cat-autonomo-body"></div>
+    </div>
+
+    <!-- Propósitos -->
+    <div class="categoria cat-prop" data-cat="prop">
+      <div class="cat-header" role="button" tabindex="0" aria-expanded="true" onclick="toggleCat(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCat(this);}">
+        <span>Propósitos comunicativos</span>
+        <span class="chev">▾</span>
+      </div>
+      <div class="cat-body" id="cat-prop-body"></div>
+    </div>
+
+    <!-- Gêneros -->
+    <div class="categoria cat-genre" data-cat="genre">
+      <div class="cat-header" role="button" tabindex="0" aria-expanded="true" onclick="toggleCat(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCat(this);}">
+        <span>Gêneros discursivos</span>
+        <span class="chev">▾</span>
+      </div>
+      <div class="cat-body" id="cat-genre-body"></div>
+    </div>
+
+    <!-- Léxico-gramaticais -->
+    <div class="categoria cat-lexico" data-cat="lexico">
+      <div class="cat-header" role="button" tabindex="0" aria-expanded="true" onclick="toggleCat(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCat(this);}">
+        <span>Recursos léxico-gramaticais</span>
+        <span class="chev">▾</span>
+      </div>
+      <div class="cat-body" id="cat-lexico-body"></div>
+    </div>
+
+    <!-- Pragmático-discursivos -->
+    <div class="categoria cat-prag" data-cat="prag">
+      <div class="cat-header" role="button" tabindex="0" aria-expanded="true" onclick="toggleCat(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCat(this);}">
+        <span>Recursos pragmático-discursivos</span>
+        <span class="chev">▾</span>
+      </div>
+      <div class="cat-body" id="cat-prag-body"></div>
+    </div>
+
+    <!-- Fonético-fonológicos -->
+    <div class="categoria cat-fon" data-cat="fon">
+      <div class="cat-header" role="button" tabindex="0" aria-expanded="true" onclick="toggleCat(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCat(this);}">
+        <span>Recursos fonético-fonológicos</span>
+        <span class="chev">▾</span>
+      </div>
+      <div class="cat-body" id="cat-fon-body"></div>
+    </div>
+  </aside>
+
+  <!-- GRADE -->
+  <main class="grade-area">
+    <div class="grade-titulo">Distribuição nas 10 aulas</div>
+    <div class="grade-sub">Dois cursos paralelos · 15h cada · arraste os conteúdos para a aula correspondente</div>
+
+    <section class="modulo-contexto" id="modulo-contexto" aria-label="Contexto curricular do módulo">
+      <div class="modulo-contexto-bloco">
+        <span class="modulo-contexto-label">Posição no percurso</span>
+        <div class="modulo-contexto-valor modulo-contexto-percurso" id="modulo-percurso">descobrir</div>
+      </div>
+      <div class="modulo-contexto-bloco">
+        <span class="modulo-contexto-label">Recorte sociocultural</span>
+        <div class="modulo-contexto-valor" id="modulo-titulo">Primeiros contatos com o Brasil e os mundos lusófonos</div>
+      </div>
+      <div class="modulo-contexto-bloco">
+        <span class="modulo-contexto-label">Eixo transversal</span>
+        <div class="modulo-contexto-valor" id="modulo-eixo">Diversidade, vozes e representações</div>
+      </div>
+    </section>
+
+    <div class="grade-viewport" role="region" tabindex="0" aria-label="Quadro de distribuição das aulas; use a rolagem horizontal em telas menores">
+      <div class="grade-tabela" id="grade-tabela">
+        <div class="grade-head col-num">Aula</div>
+        <div class="grade-head col-clc">Compétences linguistiques et communication<small>CLC · 15h</small></div>
+        <div class="grade-head col-plc">Compétences linguistiques et cultures<small>PLC · 15h</small></div>
+        <!-- Aulas geradas via JS -->
+      </div>
+    </div>
+  </main>
+
+</div>
+
+<!-- ==== FOOTER ==== -->
+<footer class="footer-pagina">
+  <div>
+    Programa Leitorados Guimarães Rosa · Département d'Études Lusophones · Université Jean Moulin Lyon 3<br>
+    DU de Langue et Cultures Brésilienne et Portugaise · 2024–2026<br>
+    <span class="footer-copyright">© 2026 Teurra Fernandes Vailatti · versão 8.12 · Todos os direitos reservados · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.pt_BR" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a></span>
+  </div>
+  <div class="footer-r">descobrir → circular → viver → vincular-se → interpretar → agir</div>
+</footer>
+
+
+<dialog class="tipo-aula-dialog" id="tipo-aula-dialog" aria-labelledby="tipo-aula-titulo">
+  <div class="tipo-aula-dialog-inner">
+    <h2 id="tipo-aula-titulo">Que tipo de aula será esta?</h2>
+    <p id="tipo-aula-contexto">Escolha uma opção. Uma aula autônoma substitui os conteúdos curriculares da célula e desloca a progressão seguinte.</p>
+    <div class="tipo-aula-opcoes">
+      <button type="button" class="tipo-aula-opcao" data-tipo-aula="curricular">
+        <strong>Combinação curricular</strong>
+        <span id="tipo-aula-combinacao-texto">Aplicar a próxima combinação prevista na matriz.</span>
+      </button>
+      <button type="button" class="tipo-aula-opcao autonoma" data-tipo-aula="avaliacao">
+        <strong>Avaliação</strong>
+        <span>Reservar a aula inteira para avaliação.</span>
+      </button>
+      <button type="button" class="tipo-aula-opcao autonoma" data-tipo-aula="evento">
+        <strong>Evento</strong>
+        <span>Reservar a aula inteira para um evento.</span>
+      </button>
+    </div>
+    <div class="tipo-aula-dialog-footer">
+      <button type="button" class="tipo-aula-cancelar" data-tipo-aula="cancelar">Cancelar</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =============================================================================
+   ORGANIZADOR DE PROGRESSÃO CURRICULAR · v8.12 — Lógica de aplicação
+   © 2026 Teurra Fernandes Vailatti. Todos os direitos reservados.
+
+   Concepção, arquitetura curricular e desenvolvimento:
+   Teurra Fernandes Vailatti, Leitora Guimarães Rosa (IGR/MRE),
+   Université Jean Moulin Lyon 3, 2024–2026.
+
+   Licenciado sob CC BY-NC-ND 4.0 — uso pedagógico não comercial permitido
+   com atribuição. Modificação, redistribuição de versões alteradas e uso
+   comercial requerem autorização expressa da autora.
+   https://creativecommons.org/licenses/by-nc-nd/4.0/deed.pt_BR
+
+   A base de dados curricular abaixo (itens, categorias, status E/A/S, temas
+   e relações de afinidade) constitui obra intelectual original e parte
+   indissociável desta ferramenta.
+   ============================================================================= */
+
+/* =========================================================================
+   DADOS — ITENS DA BIBLIOTECA POR MÓDULO
+   Cada item tem: id, cat, label, status (E/A/S), temas[]
+   Os temas servem para calcular afinidades (matches) entre conteúdos.
+   ========================================================================= */
+
+/* =========================================================================
+   MÓDULOS — cada um com seus temas, itens e rótulos legíveis próprios.
+   A arquitetura de camadas é partilhada entre todos os módulos.
+   ========================================================================= */
+
+const MODULOS = {
+
+  // ======================================================================
+  // MÓDULO A1.1 · Primeiros contatos com o Brasil e os mundos lusófonos
+  // Eixo: Diversidade, vozes e representações
+  // ======================================================================
+  'A1.1': {
+    codigo: 'A1.1',
+    titulo: 'Primeiros contatos com o Brasil e os mundos lusófonos',
+    eixo: 'Diversidade, vozes e representações',
+    storageKey: 'progressao_a1_1_organizador_v4_matriz_final',
+
+    TEMAS: {
+      APRES:   'apresentacao',
+      CUMP:    'cumprimentos',
+      POLID:   'polidez',
+      INFO:    'informacoes_pessoais',
+      GOSTOS:  'gostos',
+      ROTINA:  'rotina_agenda',
+      FUTURO:  'planos_futuros',
+      LUSOF:   'espaco_lusofono',
+      BASE:    'prosodia_base'
+    },
+
+    NOMES_TEMAS: {
+      apresentacao:         'apresentação pessoal',
+      cumprimentos:         'cumprimentos',
+      polidez:              'polidez',
+      informacoes_pessoais: 'informações pessoais',
+      gostos:               'gostos e preferências',
+      rotina_agenda:        'rotina e agenda',
+      planos_futuros:       'planos futuros',
+      espaco_lusofono:      'espaço lusófono',
+      prosodia_base:        'prosódia de base'
+    },
+
+    CURVA: [
+      ['apresentacao', 'espaco_lusofono'],
+      ['informacoes_pessoais', 'apresentacao'],
+      ['cumprimentos', 'polidez'],
+      ['informacoes_pessoais', 'apresentacao'],
+      ['rotina_agenda'],
+      ['rotina_agenda'],
+      ['gostos', 'rotina_agenda'],
+      ['planos_futuros', 'gostos']
+    ],
+
+    /* Matriz final do A1.1, consolidada a partir da montagem docente.
+       Avaliação e Evento são aulas autônomas: não pertencem às sequências
+       curriculares e podem deslocá-las sem alterar sua ordem interna. */
+    ESQUELETO: {
+      versao: 'A1.1-matriz-final-2026-07-14-v3',
+      modo: 'sequencia-exata',
+      fonte: 'progressao_A1_1_2026-07-14 (6).json',
+      sequencias: {
+        CLC: [
+          {
+            titulo: 'Apresentar-se e apresentar outra pessoa', exata: true,
+            principal: { prop:['P01'], genre:['G09'], lexico:['L07'], prag:['PR02'], fon:[] },
+            compativeis: { prop:[], genre:[], lexico:[], prag:[], fon:[] }
+          },
+          {
+            titulo: 'Preencher formulários simples', exata: true,
+            principal: { prop:['P05'], genre:['G02'], lexico:['L02'], prag:[], fon:['F06','F01'] },
+            compativeis: { prop:[], genre:[], lexico:[], prag:[], fon:[] }
+          },
+          {
+            titulo: 'Cumprimentar e interagir com polidez', exata: true,
+            principal: { prop:['P02','P03'], genre:['G05'], lexico:['L04'], prag:['PR01','PR03'], fon:['F02'] },
+            compativeis: { prop:[], genre:[], lexico:[], prag:[], fon:[] }
+          },
+          {
+            titulo: 'Pedir e dar informações pessoais', exata: true,
+            principal: { prop:['P04'], genre:['G04'], lexico:['L01','L05','L13'], prag:[], fon:['F08','F05'] },
+            compativeis: { prop:[], genre:[], lexico:[], prag:[], fon:[] }
+          },
+          {
+            titulo: 'Falar da agenda pessoal', exata: true,
+            principal: { prop:['P14'], genre:['G06','G07'], lexico:['L11'], prag:[], fon:[] },
+            compativeis: { prop:[], genre:[], lexico:[], prag:[], fon:[] }
+          },
+          {
+            titulo: 'Falar de modo simples da rotina e da agenda', exata: true,
+            principal: { prop:['P07'], genre:['G11'], lexico:['L15'], prag:[], fon:['F07'] },
+            compativeis: { prop:[], genre:[], lexico:[], prag:[], fon:[] }
+          },
+          {
+            titulo: 'Falar de gostos e preferências', exata: true,
+            principal: { prop:['P06'], genre:['G12'], lexico:['L06','L14'], prag:['PR04'], fon:['F03'] },
+            compativeis: { prop:[], genre:[], lexico:[], prag:[], fon:[] }
+          },
+          {
+            titulo: 'Expressar planos futuros muito simples', exata: true,
+            principal: { prop:['P08'], genre:['G13'], lexico:['L16','L19'], prag:[], fon:['F09'] },
+            compativeis: { prop:[], genre:[], lexico:[], prag:[], fon:[] }
+          }
+        ],
+        PLC: [
+          {
+            titulo: 'Conhecer o espaço lusófono', exata: true,
+            principal: { prop:['P09'], genre:['G08','G15'], lexico:['L08'], prag:[], fon:['F10'] },
+            compativeis: { prop:[], genre:[], lexico:[], prag:[], fon:[] }
+          },
+          {
+            titulo: 'Identificar informações', exata: true,
+            principal: { prop:['P10'], genre:['G03'], lexico:['L10','L20'], prag:[], fon:['F04'] },
+            compativeis: { prop:[], genre:[], lexico:[], prag:[], fon:[] }
+          },
+          {
+            titulo: 'Interpretar gestos e sinais de interação', exata: true,
+            principal: { prop:['P11'], genre:['G16','G17'], lexico:[], prag:['PR05','PR06','PR07'], fon:[] },
+            compativeis: { prop:[], genre:[], lexico:[], prag:[], fon:[] }
+          },
+          {
+            titulo: 'Apresentar informações', exata: true,
+            principal: { prop:['P12'], genre:['G10'], lexico:['L09','L03'], prag:[], fon:[] },
+            compativeis: { prop:[], genre:[], lexico:[], prag:[], fon:[] }
+          },
+          {
+            titulo: 'Comparar formas de organização do cotidiano', exata: true,
+            principal: { prop:['P15'], genre:['G18'], lexico:['L21','L22','L23'], prag:[], fon:[] },
+            compativeis: { prop:[], genre:[], lexico:[], prag:[], fon:[] }
+          },
+          {
+            titulo: 'Descrever e comparar práticas cotidianas', exata: true,
+            principal: { prop:['P16'], genre:['G19'], lexico:['L24','L25'], prag:[], fon:[] },
+            compativeis: { prop:[], genre:[], lexico:[], prag:[], fon:[] }
+          },
+          {
+            titulo: 'Identificar e apresentar elementos de festas e celebrações', exata: true,
+            principal: { prop:['P13'], genre:['G14','G01'], lexico:['L26','L18','L27'], prag:[], fon:[] },
+            compativeis: { prop:[], genre:[], lexico:[], prag:[], fon:[] }
+          },
+          {
+            titulo: 'Escolher um programa cultural', exata: true,
+            principal: { prop:['P17'], genre:['G20'], lexico:['L12'], prag:[], fon:[] },
+            compativeis: { prop:[], genre:[], lexico:[], prag:[], fon:[] }
+          }
+        ]
+      }
+    },
+
+    /* A biblioteca do A1.1 contém exclusivamente os itens utilizados pela
+       matriz final. Itens antigos ou experimentais foram removidos. */
+    ITEMS: [
+      // PROPÓSITOS — CLC
+      { id:'P01', cat:'prop', label:'Apresentar-se e apresentar outra pessoa', temas:['apresentacao'] },
+      { id:'P02', cat:'prop', label:'Cumprimentar e despedir-se', temas:['cumprimentos'] },
+      { id:'P03', cat:'prop', label:'Pedir licença, agradecer, desculpar-se', temas:['polidez'] },
+      { id:'P04', cat:'prop', label:'Pedir e dar informações pessoais', temas:['informacoes_pessoais','apresentacao'] },
+      { id:'P05', cat:'prop', label:'Preencher formulários simples', temas:['informacoes_pessoais'] },
+      { id:'P06', cat:'prop', label:'Falar de gostos e preferências (incluindo negação)', temas:['gostos'] },
+      { id:'P07', cat:'prop', label:'Falar de modo simples da rotina e da agenda', temas:['rotina_agenda'] },
+      { id:'P08', cat:'prop', label:'Expressar planos futuros muito simples', temas:['planos_futuros'] },
+      { id:'P14', cat:'prop', label:'Falar da agenda pessoal', temas:['rotina_agenda'] },
+
+      // PROPÓSITOS — PLC
+      { id:'P09', cat:'prop', label:'Conhecer o espaço lusófono', temas:['espaco_lusofono'] },
+      { id:'P10', cat:'prop', label:'Identificar informações', temas:['informacoes_pessoais','espaco_lusofono'] },
+      { id:'P11', cat:'prop', label:'Interpretar gestos e sinais de interação', temas:['cumprimentos','polidez'] },
+      { id:'P12', cat:'prop', label:'Apresentar informações', temas:['apresentacao','espaco_lusofono'] },
+      { id:'P13', cat:'prop', label:'Identificar e apresentar elementos de festas e celebrações', temas:['espaco_lusofono','gostos'] },
+      { id:'P15', cat:'prop', label:'Comparar formas de organização do cotidiano', temas:['rotina_agenda'] },
+      { id:'P16', cat:'prop', label:'Descrever e comparar práticas cotidianas', temas:['rotina_agenda'] },
+      { id:'P17', cat:'prop', label:'Escolher um programa cultural', temas:['gostos','planos_futuros','espaco_lusofono'] },
+
+      // GÊNEROS
+      { id:'G01', cat:'genre', label:'Cartaz/aviso', temas:['gostos','espaco_lusofono'] },
+      { id:'G02', cat:'genre', label:'Formulário simples (dados pessoais)', temas:['informacoes_pessoais','apresentacao'] },
+      { id:'G03', cat:'genre', label:'Documentos de identificação', temas:['informacoes_pessoais','apresentacao'] },
+      { id:'G04', cat:'genre', label:'Ficha de apresentação', temas:['apresentacao','informacoes_pessoais'] },
+      { id:'G05', cat:'genre', label:'Diálogo de cumprimentos', temas:['cumprimentos','polidez'] },
+      { id:'G06', cat:'genre', label:'Agenda semanal', temas:['rotina_agenda','planos_futuros'] },
+      { id:'G07', cat:'genre', label:'Tabela de horários', temas:['rotina_agenda'] },
+      { id:'G08', cat:'genre', label:'Mapa com legendas', temas:['espaco_lusofono'] },
+      { id:'G09', cat:'genre', label:'Diálogo de apresentação', temas:['apresentacao','informacoes_pessoais'] },
+      { id:'G10', cat:'genre', label:'Perfil pessoal / minibiografia', temas:['apresentacao','informacoes_pessoais','espaco_lusofono'] },
+      { id:'G11', cat:'genre', label:'Relato de rotina', temas:['rotina_agenda'] },
+      { id:'G12', cat:'genre', label:'Enquete de gostos e preferências', temas:['gostos'] },
+      { id:'G13', cat:'genre', label:'Mensagem breve sobre planos', temas:['planos_futuros','rotina_agenda'] },
+      { id:'G14', cat:'genre', label:'Relato de celebração', temas:['espaco_lusofono','gostos'] },
+      { id:'G15', cat:'genre', label:'Texto informativo breve', temas:['espaco_lusofono'] },
+      { id:'G16', cat:'genre', label:'Sequência de imagens — gestos e interação', temas:['cumprimentos','polidez'] },
+      { id:'G17', cat:'genre', label:'Vídeo curto', temas:['cumprimentos','polidez'] },
+      { id:'G18', cat:'genre', label:'Infográfico de horários e atividades', temas:['rotina_agenda'] },
+      { id:'G19', cat:'genre', label:'Sequência de imagens — práticas cotidianas', temas:['rotina_agenda'] },
+      { id:'G20', cat:'genre', label:'Programação cultural', temas:['gostos','planos_futuros','espaco_lusofono'] },
+
+      // RECURSOS LÉXICO-GRAMATICAIS
+      { id:'L01', cat:'lexico', status:'E', label:'Presente do indicativo: <em>ser, chamar-se, morar, falar, ter</em>', temas:['apresentacao','informacoes_pessoais'] },
+      { id:'L02', cat:'lexico', status:'E', label:'Artigos definidos e indefinidos <em>(o/a, um/uma)</em>', temas:['apresentacao'] },
+      { id:'L03', cat:'lexico', status:'E', label:'Gênero e número — concordância básica', temas:['apresentacao'] },
+      { id:'L04', cat:'lexico', status:'E', label:'Pronomes pessoais sujeito', temas:['apresentacao'] },
+      { id:'L05', cat:'lexico', status:'E', label:'Pronomes interrogativos: <em>quem, o quê, onde, como, qual, quanto</em>', temas:['informacoes_pessoais'] },
+      { id:'L06', cat:'lexico', status:'E', label:'Negação <em>(não)</em>', temas:['gostos','polidez'] },
+      { id:'L07', cat:'lexico', status:'E', label:'Preposições de origem e localização: <em>de, do/da, em, no/na, para</em>', temas:['apresentacao','espaco_lusofono'] },
+      { id:'L08', cat:'lexico', status:'E', label:'Léxico: países lusófonos, nacionalidades, línguas', temas:['espaco_lusofono'] },
+      { id:'L09', cat:'lexico', status:'E', label:'Léxico: profissões', temas:['apresentacao','informacoes_pessoais'] },
+      { id:'L10', cat:'lexico', status:'E', label:'Léxico: números', temas:['informacoes_pessoais'] },
+      { id:'L11', cat:'lexico', status:'E', label:'Léxico: datas, horas, dias da semana, meses', temas:['rotina_agenda'] },
+      { id:'L12', cat:'lexico', status:'A', label:'Presente do indicativo: <em>estar, ir</em>', temas:['rotina_agenda','planos_futuros'] },
+      { id:'L13', cat:'lexico', status:'A', label:'Possessivos de 1ª e 2ª pessoa <em>(meu/minha, teu/tua, seu/sua)</em>', temas:['apresentacao'] },
+      { id:'L14', cat:'lexico', status:'A', label:'Verbos de gostos e preferências: <em>gostar, adorar, preferir, detestar</em>', temas:['gostos'] },
+      { id:'L15', cat:'lexico', status:'S', label:'Verbos pronominais: <em>chamar-se, levantar-se, arrumar-se, vestir-se, deitar-se</em>', temas:['apresentacao','rotina_agenda'] },
+      { id:'L16', cat:'lexico', status:'S', label:'<em>Ir</em> + infinitivo <em>(vou estudar, vou viajar)</em>', temas:['planos_futuros'] },
+      { id:'L18', cat:'lexico', label:'Léxico: cores', temas:['espaco_lusofono','gostos'] },
+      { id:'L19', cat:'lexico', label:'<em>Quero</em> + infinitivo <em>(quero conhecer, quero visitar)</em>', temas:['planos_futuros','gostos'] },
+      { id:'L20', cat:'lexico', label:'Siglas frequentes <em>(RG, CPF, CNH)</em>', temas:['informacoes_pessoais'] },
+      { id:'L21', cat:'lexico', label:'Léxico: momentos do dia', temas:['rotina_agenda'] },
+      { id:'L22', cat:'lexico', label:'Léxico: refeições', temas:['rotina_agenda'] },
+      { id:'L23', cat:'lexico', label:'Léxico: horários sociais e de lazer', temas:['rotina_agenda','gostos'] },
+      { id:'L24', cat:'lexico', label:'Léxico de alimentação, estudo, trabalho, deslocamento e lazer', temas:['rotina_agenda'] },
+      { id:'L25', cat:'lexico', label:'Expressões para apontar semelhanças e diferenças: <em>também, mas, diferente</em>', temas:['rotina_agenda'] },
+      { id:'L26', cat:'lexico', label:'Léxico: música, dança, roupas, comidas', temas:['espaco_lusofono','gostos'] },
+      { id:'L27', cat:'lexico', label:'Adjetivos avaliativos simples', temas:['gostos','espaco_lusofono'] },
+
+      // RECURSOS PRAGMÁTICO-DISCURSIVOS
+      { id:'PR01', cat:'prag', label:'Fórmulas de saudação e despedida <em>(oi / bom dia / muito prazer)</em>', temas:['cumprimentos','apresentacao'] },
+      { id:'PR02', cat:'prag', label:'Fórmulas de apresentação <em>(me chamo, sou de, moro em)</em>', temas:['apresentacao'] },
+      { id:'PR03', cat:'prag', label:'Expressões de agradecimento, desculpa e polidez', temas:['polidez'] },
+      { id:'PR04', cat:'prag', label:'Estrutura de pergunta e resposta em interação simples', temas:['informacoes_pessoais','cumprimentos'] },
+      { id:'PR05', cat:'prag', label:'Gestualidade em respostas breves', temas:['cumprimentos','polidez'] },
+      { id:'PR06', cat:'prag', label:'Expressões verbais associadas a reações: <em>sim, não, talvez, tudo bem, claro</em>', temas:['cumprimentos','polidez'] },
+      { id:'PR07', cat:'prag', label:'Entonação e gestualidade em reações breves', temas:['cumprimentos','polidez'] },
+
+      // RECURSOS FONÉTICO-FONOLÓGICOS
+      { id:'F01', cat:'fon', subgroup:'INTELIGIBILIDADE', label:'Vogais orais /a, ɛ, e, i, ɔ, o, u/ — contraste com espanhol e francês', temas:['apresentacao','prosodia_base'] },
+      { id:'F02', cat:'fon', subgroup:'INTELIGIBILIDADE', label:'Vogais nasais /ã, ẽ, ĩ, õ, ũ/ <em>(manhã, bem, sim, bom, mundo)</em>', temas:['apresentacao','prosodia_base'] },
+      { id:'F03', cat:'fon', subgroup:'INTELIGIBILIDADE', label:'Distinção /b/ ~ /v/ para hispanófonos <em>(bala/vala, vela/bela)</em>', temas:['prosodia_base'] },
+      { id:'F04', cat:'fon', subgroup:'INTELIGIBILIDADE', label:'Identificação da sílaba tônica — contraste com padrão oxítono do francês', temas:['apresentacao','prosodia_base'] },
+      { id:'F05', cat:'fon', subgroup:'INTELIGIBILIDADE', label:'Entonação de perguntas sim/não e qu- (padrão melódico)', temas:['informacoes_pessoais','cumprimentos'] },
+      { id:'F06', cat:'fon', subgroup:'GRAFIA–SOM', label:'Letra H: ausência de realização fonética em português, independentemente do contexto <em>(homem, hino)</em>', temas:['apresentacao'] },
+      { id:'F07', cat:'fon', subgroup:'GRAFIA–SOM', label:'Dígrafos LH /ʎ/ e NH /ɲ/: produção em palavras <em>(melhor, mulher, banho, manhã)</em>', temas:['rotina_agenda'] },
+      { id:'F08', cat:'fon', subgroup:'GRAFIA–SOM', label:'Dígrafo QU: /k/ antes de E, I <em>(quero, quilo, aqui)</em> e /kw/ antes de A, O <em>(qual, quarto, aquário)</em>', temas:['informacoes_pessoais','prosodia_base'] },
+      { id:'F09', cat:'fon', subgroup:'VARIAÇÃO', label:'Supressão do /r/ final em infinitivos na fala espontânea <em>(falar → falá)</em> — registro oral', temas:['planos_futuros','prosodia_base'] },
+      { id:'F10', cat:'fon', subgroup:'VARIAÇÃO', label:'Vocalização do /l/ em coda silábica: [l] → [w] <em>(sal, Brasil, alto)</em>', temas:['espaco_lusofono','prosodia_base'] }
+    ]
+  },
+
+  // ======================================================================
+  // MÓDULO A1.2 · Circular pelo Brasil: viagens, encontros e lazer
+  // Eixo: Circulação, vínculos e participação social
+  // ======================================================================
+  'A1.2': {
+    codigo: 'A1.2',
+    titulo: 'Circular pelo Brasil: viagens, encontros e lazer',
+    eixo: 'Circulação, vínculos e participação social',
+    storageKey: 'progressao_a1_2_organizador_v1',
+
+    TEMAS: {
+      DESLOC:   'deslocamento',
+      HOSPED:   'hospedagem',
+      COMIDA:   'alimentacao',
+      DESCR:    'descricao_lugares',
+      CONVITE:  'convite_recusa',
+      TEMPO:    'meteorologia',
+      ACAO:     'acao_em_curso',
+      RELATO:   'relato_viagem',
+      LAZER:    'lazer_esportes',
+      LATAM:    'america_latina',
+      BASE:     'prosodia_base'
+    },
+
+    NOMES_TEMAS: {
+      deslocamento:        'deslocamento e direções',
+      hospedagem:          'hospedagem',
+      alimentacao:         'alimentação e restaurante',
+      descricao_lugares:   'descrição de lugares',
+      convite_recusa:      'convite, aceitação e recusa',
+      meteorologia:        'tempo meteorológico',
+      acao_em_curso:       'ação em curso',
+      relato_viagem:       'relato de viagem',
+      lazer_esportes:      'lazer e esportes',
+      america_latina:      'circulações latino-americanas',
+      prosodia_base:       'prosódia de base'
+    },
+
+    // Curva temática sugerida para A1.2: viagem narrativa do deslocamento ao retorno reflexivo
+    CURVA: [
+      ['deslocamento'],                            // aula 1
+      ['deslocamento', 'descricao_lugares'],       // aula 2
+      ['hospedagem'],                              // aula 3
+      ['alimentacao'],                             // aula 4
+      ['alimentacao', 'america_latina'],           // aula 5
+      ['convite_recusa'],                          // aula 6
+      ['lazer_esportes', 'meteorologia'],          // aula 7
+      ['acao_em_curso', 'lazer_esportes'],         // aula 8
+      ['relato_viagem'],                           // aula 9
+      ['relato_viagem', 'america_latina']          // aula 10
+    ],
+
+    ITEMS: [
+      // PROPÓSITOS
+      { id:'P01', cat:'prop', label:'Dar e receber informações sobre direções e deslocamentos', temas:['deslocamento'] },
+      { id:'P02', cat:'prop', label:'Fazer reservas em hotel ou hostel',                        temas:['hospedagem'] },
+      { id:'P03', cat:'prop', label:'Fazer pedidos de comida',                                  temas:['alimentacao'] },
+      { id:'P04', cat:'prop', label:'Descrever lugares de modo simples',                        temas:['descricao_lugares','america_latina'] },
+      { id:'P05', cat:'prop', label:'Convidar, aceitar e recusar',                              temas:['convite_recusa'] },
+      { id:'P06', cat:'prop', label:'Falar do tempo meteorológico',                             temas:['meteorologia'] },
+      { id:'P07', cat:'prop', label:'Descrever uma ação no momento presente',                   temas:['acao_em_curso'] },
+      { id:'P08', cat:'prop', label:'Relatar a rotina de uma viagem',                           temas:['relato_viagem'] },
+      { id:'P09', cat:'prop', label:'Falar dos esportes e atividades de lazer',                 temas:['lazer_esportes'] },
+
+      // GÊNEROS
+      { id:'G01', cat:'genre', label:'Mapa simples',                   temas:['deslocamento','america_latina'] },
+      { id:'G02', cat:'genre', label:'Diálogo de reserva',             temas:['hospedagem'] },
+      { id:'G03', cat:'genre', label:'Diálogo em restaurante',         temas:['alimentacao'] },
+      { id:'G04', cat:'genre', label:'Cartão postal',                  temas:['relato_viagem','descricao_lugares'] },
+      { id:'G05', cat:'genre', label:'Post curto de rede social',      temas:['relato_viagem','acao_em_curso','lazer_esportes'] },
+      { id:'G06', cat:'genre', label:'Convite',                        temas:['convite_recusa','lazer_esportes'] },
+      { id:'G07', cat:'genre', label:'Mensagem de WhatsApp',           temas:['convite_recusa','acao_em_curso'] },
+      { id:'G08', cat:'genre', label:'Folheto de programação cultural',    temas:['lazer_esportes','convite_recusa'] },
+
+      // LÉXICO-GRAMATICAIS [E]
+      { id:'L01', cat:'lexico', status:'E', label:'Uso de <em>estar</em> (estado × ação em curso): <em>estou feliz, estou comendo, está chovendo</em>', temas:['acao_em_curso','meteorologia'] },
+      { id:'L02', cat:'lexico', status:'E', label:'Futuro com <em>ir</em> <em>(vou viajar)</em>',                                                   temas:['relato_viagem','lazer_esportes','convite_recusa'] },
+      { id:'L03', cat:'lexico', status:'E', label:'Presente com valor de futuro <em>(amanhã a gente sai, semana que vem eu viajo)</em>',           temas:['convite_recusa','lazer_esportes'] },
+      { id:'L04', cat:'lexico', status:'E', label:'<em>Ficar</em> — uso de localização <em>(fica ao lado, fica no centro)</em>',                    temas:['deslocamento','descricao_lugares','hospedagem'] },
+      { id:'L05', cat:'lexico', status:'E', label:'Verbos de deslocamento e localização: <em>ir, vir, subir, descer, dobrar, seguir</em>',          temas:['deslocamento'] },
+      { id:'L06', cat:'lexico', status:'E', label:'Verbos meteorológicos: <em>chover, fazer frio/calor/sol, estar nublado</em>',                    temas:['meteorologia'] },
+      { id:'L07', cat:'lexico', status:'E', label:'Conectores básicos: <em>e, mas, porque</em>',                                                    temas:['relato_viagem','descricao_lugares','convite_recusa'] },
+      { id:'L08', cat:'lexico', status:'E', label:'<em>Por que × porque</em> (uso em perguntas/respostas)',                                    temas:['convite_recusa','descricao_lugares'] },
+      { id:'L09', cat:'lexico', status:'E', label:'Léxico: lugares na viagem, tipos de hospedagem',                                                 temas:['hospedagem','deslocamento'] },
+      { id:'L10', cat:'lexico', status:'E', label:'Léxico: comidas e bebidas',                                                                      temas:['alimentacao','america_latina'] },
+      { id:'L11', cat:'lexico', status:'E', label:'Léxico: esportes e atividades',                                                                  temas:['lazer_esportes'] },
+      { id:'L12', cat:'lexico', status:'E', label:'Expressões de localização e orientação espacial <em>(à direita de, à esquerda de, na frente de, atrás de)</em>', temas:['deslocamento'] },
+      // [A]
+      { id:'L13', cat:'lexico', status:'A', label:'Pretérito perfeito — uso controlado <em>(fui, fiz, comi, cheguei, vi, tive)</em>',               temas:['relato_viagem'] },
+      { id:'L14', cat:'lexico', status:'A', label:'Diminutivo/aumentativo',                                                                         temas:['descricao_lugares','alimentacao','convite_recusa'] },
+      { id:'L15', cat:'lexico', status:'A', label:'Numerais ordinais em contextos funcionais <em>(primeiro andar, segunda saída)</em>',              temas:['deslocamento','hospedagem'] },
+      { id:'L16', cat:'lexico', status:'A', label:'Expressão de preferência, possibilidade e disponibilidade: <em>prefiro, posso, quero, tenho tempo</em>', temas:['convite_recusa','alimentacao'] },
+      // [S]
+      { id:'L17', cat:'lexico', status:'S', label:'Abreviações da escrita digital <em>(hj, td bem, blz, vc, tb)</em>',                              temas:['convite_recusa'] },
+      { id:'L18', cat:'lexico', status:'S', label:'Interrogativas indiretas: <em>"você sabe onde fica…?"</em>',                                      temas:['deslocamento'] },
+
+      // PRAGMÁTICOS
+      { id:'PR01', cat:'prag', label:'Estratégias de convite e recusa situadas <em>(bora?, que tal…?, hoje não posso, mas…)</em>', temas:['convite_recusa'] },
+      { id:'PR02', cat:'prag', label:'Fórmulas de pedido em contexto de serviço <em>(me traz um/uma…, eu quero…, tem…?)</em>',     temas:['alimentacao','hospedagem'] },
+      { id:'PR03', cat:'prag', label:'Expressão de sequência de itinerário <em>(primeiro…, depois…, por fim…)</em>',                temas:['relato_viagem','deslocamento'] },
+
+      // FONÉTICOS — Inteligibilidade
+      { id:'F01', cat:'fon', subgroup:'INTELIGIBILIDADE', label:'Ditongos orais: /aj/ <em>(pai)</em>, /ej/ <em>(lei)</em>, /ow/ <em>(roupa)</em>, /aw/ <em>(aula)</em>', temas:['descricao_lugares','prosodia_base'] },
+      { id:'F02', cat:'fon', subgroup:'INTELIGIBILIDADE', label:'Ditongos nasais: /ãw/ <em>(não, mão)</em>, /ɐ̃j̃/ <em>(mãe, alemães)</em>, /õj̃/ <em>(canções)</em>, /ũj̃/ <em>(muito)</em>', temas:['convite_recusa','prosodia_base'] },
+      { id:'F03', cat:'fon', subgroup:'INTELIGIBILIDADE', label:'R em início de palavra e RR intervocálico — distribuição posicional (francófonos)', temas:['relato_viagem','prosodia_base'] },
+      { id:'F04', cat:'fon', subgroup:'INTELIGIBILIDADE', label:'/ɾ/ intervocálico <em>(caro, hora, parar)</em> — distinto de /ʁ/ pelo ponto e modo de articulação', temas:['hospedagem','relato_viagem','prosodia_base'] },
+      // Grafia–som
+      { id:'F05', cat:'fon', subgroup:'GRAFIA–SOM', label:'S: [z] intervocálico <em>(casa, mesa)</em> — hispanófonos leem como [s]', temas:['descricao_lugares','hospedagem'] },
+      { id:'F06', cat:'fon', subgroup:'GRAFIA–SOM', label:'G antes de e/i: /ʒ/ <em>(gente, agência)</em>; antes de a/o/u: /g/ <em>(garrafa, amiga)</em>', temas:['alimentacao','convite_recusa'] },
+      { id:'F07', cat:'fon', subgroup:'GRAFIA–SOM', label:'J: /ʒ/ em todos os contextos <em>(já, hoje, janela)</em> — diferente do espanhol [x]', temas:['convite_recusa','acao_em_curso'] },
+      { id:'F08', cat:'fon', subgroup:'GRAFIA–SOM', label:'Til (~) como sinal gráfico de nasalização <em>(irmã, mão, mãe)</em> e vogal + M/N antes de consoante <em>(campo, vento, cinto, ombro)</em>', temas:['descricao_lugares','prosodia_base'] },
+      { id:'F09', cat:'fon', subgroup:'GRAFIA–SOM', label:'Acento agudo (´) em vogal aberta e tônica <em>(pé, avó, café)</em>; circunflexo (^) em vogal fechada ou nasalada <em>(pêssego, vovô, lâmpada)</em>', temas:['alimentacao','prosodia_base'] },
+      // Variação
+      { id:'F10', cat:'fon', subgroup:'VARIAÇÃO', label:'Palatalização de /t,d/ diante de /i/ — mais sistemática no Sudeste e Centro-Oeste',           temas:['relato_viagem','acao_em_curso'] },
+      { id:'F11', cat:'fon', subgroup:'VARIAÇÃO', label:'Repetição de <em>"o que que"</em> em perguntas informais cotidianas',                          temas:['convite_recusa','deslocamento'] },
+      { id:'F12', cat:'fon', subgroup:'VARIAÇÃO', label:'Redução silábica em fala espontânea: <em>para → pra, está → tá, você → cê</em>',               temas:['convite_recusa','acao_em_curso'] }
+    ]
+  },
+
+  // ======================================================================
+  // MÓDULO A2.1 · Viver o Brasil no dia a dia: serviços, moradia e cotidiano
+  // Eixo: Circulação, vínculos e participação social
+  // ======================================================================
+  'A2.1': {
+    codigo: 'A2.1',
+    titulo: 'Viver o Brasil no dia a dia: serviços, moradia e cotidiano',
+    eixo: 'Circulação, vínculos e participação social',
+    storageKey: 'progressao_a2_1_organizador_v1',
+
+    TEMAS: {
+      MORADIA: 'moradia',
+      SERV:    'servicos',
+      MOB:     'mobilidade',
+      SAUDE:   'saude',
+      ALIM:    'alimentacao',
+      CONS:    'consumo',
+      RECL:    'reclamacao',
+      INSTR:   'instrucoes',
+      BASE:    'prosodia_base'
+    },
+
+    NOMES_TEMAS: {
+      moradia:       'moradia e condomínio',
+      servicos:      'serviços e pagamentos',
+      mobilidade:    'mobilidade e serviços públicos',
+      saude:         'saúde e corpo',
+      alimentacao:   'alimentação e supermercado',
+      consumo:       'consumo e escolhas cotidianas',
+      reclamacao:    'reclamação e resolução de problemas',
+      instrucoes:    'instruções e regras',
+      prosodia_base: 'prosódia de base'
+    },
+
+    // Curva temática sugerida para A2.1: da moradia e mobilidade à resolução de problemas cotidianos
+    CURVA: [
+      ['moradia'],                        // aula 1
+      ['moradia', 'servicos'],            // aula 2
+      ['servicos', 'mobilidade'],         // aula 3
+      ['mobilidade', 'saude'],            // aula 4
+      ['saude'],                          // aula 5
+      ['alimentacao', 'instrucoes'],      // aula 6
+      ['alimentacao', 'consumo'],         // aula 7
+      ['consumo'],                        // aula 8
+      ['reclamacao', 'instrucoes'],       // aula 9
+      ['reclamacao']                      // aula 10
+    ],
+
+    ITEMS: [
+      // PROPÓSITOS
+      { id:'P01', cat:'prop', label:'Solicitar serviços e informações',                          temas:['servicos'] },
+      { id:'P02', cat:'prop', label:'Comparar opções (preço, qualidade, condições)',             temas:['consumo'] },
+      { id:'P03', cat:'prop', label:'Dar explicações sobre atrasos, imprevistos ou problemas',   temas:['reclamacao','servicos'] },
+      { id:'P04', cat:'prop', label:'Narrar um acontecimento simples',                           temas:['reclamacao'] },
+      { id:'P05', cat:'prop', label:'Reclamar e pedir ajuda',                                    temas:['reclamacao'] },
+      { id:'P06', cat:'prop', label:'Compreender e transmitir instruções simples',               temas:['instrucoes'] },
+      { id:'P07', cat:'prop', label:'Expressar necessidade e urgência',                          temas:['reclamacao','servicos'] },
+      { id:'P08', cat:'prop', label:'Falar de consumo, moda e escolhas cotidianas',              temas:['consumo'] },
+
+      // GÊNEROS
+      { id:'G01', cat:'genre', label:'Anúncio de aluguel',                                       temas:['moradia'] },
+      { id:'G02', cat:'genre', label:'Pedido de informação por e-mail ou WhatsApp',              temas:['servicos'] },
+      { id:'G03', cat:'genre', label:'Conversa telefônica',                                      temas:['servicos','reclamacao'] },
+      { id:'G04', cat:'genre', label:'Lista de compras / folheto',                               temas:['alimentacao','consumo'] },
+      { id:'G05', cat:'genre', label:'Receita culinária',                                        temas:['alimentacao','instrucoes'] },
+      { id:'G06', cat:'genre', label:'Cartaz informativo (SUS, vacinas, normas de conduta)',     temas:['saude','mobilidade','instrucoes'] },
+      { id:'G07', cat:'genre', label:'Diálogo de consulta médica',                               temas:['saude'] },
+      { id:'G08', cat:'genre', label:'Avaliação curta de serviço ou produto',                    temas:['consumo','servicos'] },
+
+      // LÉXICO-GRAMATICAIS [E]
+      { id:'L01', cat:'lexico', status:'E', label:'Pretérito perfeito — consolidação com verbos irregulares',                      temas:['reclamacao'] },
+      { id:'L02', cat:'lexico', status:'E', label:'Pretérito imperfeito — introdução em contexto descritivo e de fundo narrativo', temas:['reclamacao','moradia'] },
+      { id:'L03', cat:'lexico', status:'E', label:'Imperativo afirmativo e negativo para instruções e regras',                     temas:['instrucoes'] },
+      { id:'L04', cat:'lexico', status:'E', label:'Estruturas de necessidade e obrigação: <em>ter que, precisar de, dever</em>',   temas:['reclamacao','instrucoes'] },
+      { id:'L05', cat:'lexico', status:'E', label:'Pedidos atenuados como fórmulas de polidez: <em>queria, gostaria, poderia</em>', temas:['servicos','reclamacao'] },
+      { id:'L06', cat:'lexico', status:'E', label:'Demonstrativos: <em>este, esse, aquele</em>',                                    temas:['consumo','moradia'] },
+      { id:'L07', cat:'lexico', status:'E', label:'Comparativos e superlativos: <em>mais… do que, tão… quanto, o mais…</em>',       temas:['consumo'] },
+      { id:'L08', cat:'lexico', status:'E', label:'Quantificadores: <em>muito, pouco, bastante, todo, cada</em>',                   temas:['consumo','alimentacao'] },
+      { id:'L09', cat:'lexico', status:'E', label:'Léxico: moradia e bairro',                                                       temas:['moradia'] },
+      { id:'L10', cat:'lexico', status:'E', label:'Léxico: transportes e locomoção',                                               temas:['mobilidade'] },
+      { id:'L11', cat:'lexico', status:'E', label:'Léxico: alimentação e supermercado',                                            temas:['alimentacao'] },
+      { id:'L12', cat:'lexico', status:'E', label:'Léxico: saúde e corpo',                                                          temas:['saude'] },
+      { id:'L13', cat:'lexico', status:'E', label:'Léxico: roupa e vestuário',                                                      temas:['consumo'] },
+      { id:'L14', cat:'lexico', status:'E', label:'Léxico: serviços e consumo',                                                     temas:['servicos','consumo'] },
+      // [A]
+      { id:'L15', cat:'lexico', status:'A', label:'Perífrases verbais de uso frequente: <em>acabar de, voltar a, continuar a, parar de</em>', temas:['reclamacao','servicos'] },
+      { id:'L16', cat:'lexico', status:'A', label:'Aumentativo em léxico coloquial <em>(grandão, casarão, problemão)</em>',        temas:['moradia','reclamacao'] },
+      // [S]
+      { id:'L17', cat:'lexico', status:'S', label:'<em>Por × para</em> — introdução contrastiva',                                  temas:['mobilidade','servicos'] },
+      { id:'L18', cat:'lexico', status:'S', label:'Possessivos <em>(nosso/nossa, dele/dela)</em>',                                 temas:['moradia','consumo'] },
+
+      // PRAGMÁTICOS
+      { id:'PR01', cat:'prag', label:'Estratégias de reclamação e negociação (tom, atenuação, justificativa)',                    temas:['reclamacao'] },
+      { id:'PR02', cat:'prag', label:'Formulação de pedidos em graus de formalidade crescente',                                   temas:['servicos','reclamacao'] },
+      { id:'PR03', cat:'prag', label:'Sequência de narração de problema <em>(o que aconteceu → o que tentei → o que preciso)</em>', temas:['reclamacao'] },
+      { id:'PR04', cat:'prag', label:'Recursos de organização do discurso oral <em>(primeiro, depois, então, aí/daí)</em>',        temas:['instrucoes','reclamacao'] },
+
+      // FONÉTICOS — Inteligibilidade
+      { id:'F01', cat:'fon', subgroup:'INTELIGIBILIDADE', label:'Oposição /ɛ/ ~ /e/ e /ɔ/ ~ /o/ em pares mínimos: <em>soco [ɔ]/soco [o], avó/avô, seco [ɛ]/seco [e]</em>', temas:['consumo','prosodia_base'] },
+      { id:'F02', cat:'fon', subgroup:'INTELIGIBILIDADE', label:'Ditongo nasal /ãw/ vs. ditongo oral [aw] em pares mínimos: <em>pão/pau, não/nau, mão/mau, cão/cal, são/sal, anão/anal</em>', temas:['alimentacao','prosodia_base'] },
+      // Grafia–som
+      { id:'F03', cat:'fon', subgroup:'GRAFIA–SOM', label:'C: /s/ antes de E e I <em>(cedo, cinema)</em> e /k/ antes de A, O, U <em>(casa, corpo, cura)</em>', temas:['moradia','consumo'] },
+      { id:'F04', cat:'fon', subgroup:'GRAFIA–SOM', label:'Ç: sempre /s/ <em>(açúcar, começar, calça)</em>',                                                 temas:['alimentacao','consumo'] },
+      { id:'F05', cat:'fon', subgroup:'GRAFIA–SOM', label:'Oposição S [z] vs. SS [s] em pares mínimos: <em>asa/assar</em>',                                   temas:['alimentacao','saude'] },
+      { id:'F06', cat:'fon', subgroup:'GRAFIA–SOM', label:'Redução de vogais átonas finais: -o → [u], -e → [i] <em>(quarto, banheiro, leite)</em>',           temas:['moradia','prosodia_base'] },
+      { id:'F07', cat:'fon', subgroup:'GRAFIA–SOM', label:'Palatalização de /t/ e /d/ diante de /i/: [tʃ] e [dʒ] <em>(tia, dia)</em> — a grafia não sinaliza a palatalização', temas:['saude','mobilidade'] },
+      // Variação
+      { id:'F08', cat:'fon', subgroup:'VARIAÇÃO', label:'Variação do /s/ em coda silábica: [s] (padrão paulistano) vs. [ʃ] (padrão carioca e europeu) — reconhecimento', temas:['mobilidade','servicos'] },
+      { id:'F09', cat:'fon', subgroup:'VARIAÇÃO', label:'Marcas de registro informal na fala cotidiana: <em>tô, num sei, cê, bora lá</em> — adequação discursiva', temas:['reclamacao','servicos'] }
+    ]
+  },
+
+  // ======================================================================
+  // MÓDULO A2.2 · Laços no Brasil: memórias, afetos e tradições
+  // Eixo: Diversidade, vozes e representações
+  // ======================================================================
+  'A2.2': {
+    codigo: 'A2.2',
+    titulo: 'Laços no Brasil: memórias, afetos e tradições',
+    eixo: 'Diversidade, vozes e representações',
+    storageKey: 'progressao_a2_2_organizador_v1',
+
+    TEMAS: {
+      MIG:   'migracao',
+      MEM:   'memorias',
+      FAM:   'familia',
+      FEST:  'festas',
+      NARR:  'narrativa',
+      AFET:  'afetos',
+      OPIN:  'opiniao',
+      BASE:  'prosodia_base'
+    },
+
+    NOMES_TEMAS: {
+      migracao:      'imigração e diáspora',
+      memorias:      'infância e memórias',
+      familia:       'família e relações',
+      festas:        'festas e celebrações',
+      narrativa:     'narrativa e relato do passado',
+      afetos:        'emoções e afetos',
+      opiniao:       'opinião sobre experiências',
+      prosodia_base: 'prosódia de base'
+    },
+
+    // Curva temática sugerida para A2.2: do coletivo (migração) ao íntimo (memórias, afetos) e à avaliação
+    CURVA: [
+      ['migracao'],                       // aula 1
+      ['migracao', 'narrativa'],          // aula 2
+      ['familia'],                        // aula 3
+      ['familia', 'memorias'],            // aula 4
+      ['memorias'],                       // aula 5
+      ['memorias', 'afetos'],             // aula 6
+      ['afetos'],                         // aula 7
+      ['festas'],                         // aula 8
+      ['festas', 'opiniao'],              // aula 9
+      ['opiniao', 'narrativa']            // aula 10
+    ],
+
+    ITEMS: [
+      // PROPÓSITOS
+      { id:'P01', cat:'prop', label:'Relatar experiências e acontecimentos passados', temas:['narrativa'] },
+      { id:'P02', cat:'prop', label:'Descrever pessoas e relações',                   temas:['familia'] },
+      { id:'P03', cat:'prop', label:'Contar histórias simples',                       temas:['narrativa'] },
+      { id:'P04', cat:'prop', label:'Falar da infância e de memórias',                temas:['memorias'] },
+      { id:'P05', cat:'prop', label:'Falar de festas e celebrações',                  temas:['festas'] },
+      { id:'P06', cat:'prop', label:'Expressar emoções e sentimentos',               temas:['afetos'] },
+      { id:'P07', cat:'prop', label:'Formular opiniões sobre experiências e relações', temas:['opiniao'] },
+
+      // GÊNEROS
+      { id:'G01', cat:'genre', label:'Relato autobiográfico',                temas:['memorias','narrativa'] },
+      { id:'G02', cat:'genre', label:'Depoimento',                           temas:['narrativa','migracao'] },
+      { id:'G03', cat:'genre', label:'Narrativa de festa ou celebração',     temas:['festas','narrativa'] },
+      { id:'G04', cat:'genre', label:'Álbum de família comentado',           temas:['familia','memorias'] },
+      { id:'G05', cat:'genre', label:'Mensagem afetiva (WhatsApp, bilhete)', temas:['afetos'] },
+      { id:'G06', cat:'genre', label:'Postagem de rede social sobre evento', temas:['festas','afetos'] },
+      { id:'G07', cat:'genre', label:'Canção',                               temas:['afetos','migracao'] },
+      { id:'G08', cat:'genre', label:'Texto informativo curto',              temas:['migracao'] },
+
+      // LÉXICO-GRAMATICAIS [E]
+      { id:'L01', cat:'lexico', status:'E', label:'Contraste pretérito perfeito × imperfeito em narrativas: <em>estava chovendo quando chegamos; quando eu era criança, a gente sempre ia</em>', temas:['narrativa','memorias'] },
+      { id:'L02', cat:'lexico', status:'E', label:'Narrativa com marcadores temporais: <em>primeiro, depois, de repente, quando, naquela época, de vez em quando, aí</em>', temas:['narrativa'] },
+      { id:'L03', cat:'lexico', status:'E', label:'Relativos básicos: <em>que</em> e <em>onde</em>',                            temas:['narrativa','familia'] },
+      { id:'L04', cat:'lexico', status:'E', label:'Possessivos completos <em>(nosso/nossa, dele/dela, deles/delas)</em> — contexto familiar e narrativo', temas:['familia','memorias'] },
+      { id:'L05', cat:'lexico', status:'E', label:'Descrição de pessoas e relações (aparência, caráter, sentimentos)',        temas:['familia','afetos'] },
+      { id:'L06', cat:'lexico', status:'E', label:'Opinião pessoal e emoção: <em>acho que, sinto que, parece-me que, fico feliz/triste quando</em>', temas:['opiniao','afetos'] },
+      { id:'L07', cat:'lexico', status:'E', label:'Léxico: família e relações',                                                temas:['familia'] },
+      { id:'L08', cat:'lexico', status:'E', label:'Léxico: emoções e sentimentos',                                             temas:['afetos'] },
+      { id:'L09', cat:'lexico', status:'E', label:'Léxico: festas e celebrações',                                              temas:['festas'] },
+      { id:'L10', cat:'lexico', status:'E', label:'Léxico: culinária e heranças culturais',                                    temas:['migracao','festas'] },
+      // [A]
+      { id:'L11', cat:'lexico', status:'A', label:'<em>Por × para</em>',                                                       temas:['narrativa','opiniao'] },
+      { id:'L12', cat:'lexico', status:'A', label:'Mais-que-perfeito perifrástico <em>(tinha + particípio)</em> como recurso de anterioridade: <em>quando cheguei, ela já tinha saído</em>', temas:['narrativa','memorias'] },
+      // [S]
+      { id:'L13', cat:'lexico', status:'S', label:'Subjuntivo em expressões fixas <em>(espero que, quero que, é bom que, que pena que)</em>', temas:['afetos','opiniao'] },
+
+      // PRAGMÁTICOS
+      { id:'PR01', cat:'prag', label:'Estruturação da narrativa oral e escrita (início, desenvolvimento, desfecho)',          temas:['narrativa'] },
+      { id:'PR02', cat:'prag', label:'Conectores de sequência e oposição em narrativa simples <em>(mas, porém, no entanto)</em>', temas:['narrativa','opiniao'] },
+      { id:'PR03', cat:'prag', label:'Expressão afetiva e avaliação <em>(que lindo!, que saudade!)</em>',                      temas:['afetos','festas'] },
+      { id:'PR04', cat:'prag', label:'Uso da primeira pessoa em relato de experiência',                                       temas:['memorias','narrativa'] },
+
+      // FONÉTICOS — Inteligibilidade
+      { id:'F01', cat:'fon', subgroup:'INTELIGIBILIDADE', label:'Oposição /ɾ/ ~ /ʁ/ em pares mínimos: <em>caro/carro, coro/corro, era/erra, muro/murro, aranha/arranha, carinho/carrinho, encerar/encerrar</em>', temas:['afetos','prosodia_base'] },
+      { id:'F02', cat:'fon', subgroup:'INTELIGIBILIDADE', label:'Deslocamento da sílaba tônica (vogais orais e nasais): <em>Roma/romã, ira/Irã, massa/maçã, diva/divã, gala/galã</em>', temas:['migracao','prosodia_base'] },
+      // Grafia–som
+      { id:'F03', cat:'fon', subgroup:'GRAFIA–SOM', label:'X: [ʃ] <em>(xícara, abacaxi)</em>, [s] <em>(próximo)</em>, [z] <em>(exame)</em>, [ks] <em>(táxi)</em> — percepção contrastiva', temas:['migracao','festas'] },
+      { id:'F04', cat:'fon', subgroup:'GRAFIA–SOM', label:'Letra X na sequência EX seguida de consoante <em>(excelente, excesso)</em>: o X não é pronunciado', temas:['narrativa'] },
+      { id:'F05', cat:'fon', subgroup:'GRAFIA–SOM', label:'Acentuação gráfica para indicar sílaba tônica: distinção oxítona/paroxítona/proparoxítona', temas:['narrativa','prosodia_base'] },
+      { id:'F06', cat:'fon', subgroup:'GRAFIA–SOM', label:'Leitura em voz alta: redução de interferências em leitura formal — desenvolver a consciência grafo-fônica', temas:['narrativa','memorias'] },
+      // Variação
+      { id:'F07', cat:'fon', subgroup:'VARIAÇÃO', label:'Ligação entre palavras: a vogal final liga-se à vogal ou consoante inicial seguinte <em>(de onde, a escola, ele é)</em>', temas:['narrativa','prosodia_base'] },
+      { id:'F08', cat:'fon', subgroup:'VARIAÇÃO', label:'Reconhecimento de marcadores discursivos orais: <em>né, tá, viu, sabe, hein</em> — funções pragmáticas', temas:['afetos','narrativa'] }
+    ]
+  },
+
+  // ======================================================================
+  // MÓDULO B1.1 · O Brasil em vozes, imagens e debates
+  // Eixo: Diversidade, vozes e representações
+  // ======================================================================
+  'B1.1': {
+    codigo: 'B1.1',
+    titulo: 'O Brasil em vozes, imagens e debates',
+    eixo: 'Diversidade, vozes e representações',
+    storageKey: 'progressao_b1_1_organizador_v2_matriz_final',
+
+    TEMAS: {
+      MID:   'midia',
+      MUS:   'musica',
+      REPR:  'representacao',
+      PERIF: 'periferia',
+      OPIN:  'opiniao',
+      CIT:   'citacao',
+      IRON:  'ironia',
+      BASE:  'prosodia_base'
+    },
+
+    NOMES_TEMAS: {
+      midia:         'mídia e cultura digital',
+      musica:        'música e cultura urbana',
+      representacao: 'representação e identidade',
+      periferia:     'periferia e desigualdade',
+      opiniao:       'opinião e argumentação',
+      citacao:       'citação e discurso reportado',
+      ironia:        'ironia e humor',
+      prosodia_base: 'prosódia de base'
+    },
+
+    CURVA: [
+      ['midia'],
+      ['midia', 'representacao'],
+      ['representacao'],
+      ['opiniao'],
+      ['musica', 'periferia'],
+      ['citacao', 'representacao'],
+      ['ironia', 'opiniao']
+    ],
+
+    /* Matriz definitiva do B1.1. A sequência contém seis combinações
+       curriculares por disciplina. Evento e avaliação são aulas autônomas;
+       duas posições permanecem deliberadamente livres para aprofundamento,
+       projeto, retomada ou adaptação ao ritmo da turma. */
+    ESQUELETO: {
+      versao: 'B1.1-matriz-final-2026-07-14-v1',
+      modo: 'sequencia-exata',
+      fonte: 'progressao_B1_1_2026-07-14 (1).json',
+      sequencias: {
+        CLC: [
+          {
+            titulo: 'Comentar um conteúdo cultural ou midiático', exata: true,
+            principal: { prop:['P01'], genre:['G09'], lexico:['L09'], prag:[], fon:['F01'] },
+            compativeis: { prop:[], genre:[], lexico:[], prag:[], fon:[] }
+          },
+          {
+            titulo: 'Identificar o ponto de vista de um texto ou personagem', exata: true,
+            principal: { prop:['P04'], genre:['G10'], lexico:[], prag:['PR04'], fon:[] },
+            compativeis: { prop:[], genre:[], lexico:[], prag:[], fon:[] }
+          },
+          {
+            titulo: 'Comparar práticas culturais', exata: true,
+            principal: { prop:['P09'], genre:['G11'], lexico:['L10'], prag:[], fon:[] },
+            compativeis: { prop:[], genre:[], lexico:[], prag:[], fon:[] }
+          },
+          {
+            titulo: 'Expressar e justificar opiniões', exata: true,
+            principal: { prop:['P02'], genre:['G06'], lexico:['L02'], prag:['PR01'], fon:[] },
+            compativeis: { prop:[], genre:[], lexico:[], prag:[], fon:[] }
+          },
+          {
+            titulo: 'Citar e parafrasear o que alguém disse', exata: true,
+            principal: { prop:['P06'], genre:['G04'], lexico:['L01','L04'], prag:[], fon:[] },
+            compativeis: { prop:[], genre:[], lexico:[], prag:[], fon:[] }
+          },
+          {
+            titulo: 'Concordar e discordar com argumentos simples', exata: true,
+            principal: { prop:['P03'], genre:['G08'], lexico:['L06','L11'], prag:[], fon:[] },
+            compativeis: { prop:[], genre:[], lexico:[], prag:[], fon:[] }
+          }
+        ],
+        PLC: [
+          {
+            titulo: 'Analisar imagens e enquadramentos do Brasil na mídia', exata: true,
+            principal: { prop:['P08'], genre:['G12'], lexico:['L08'], prag:[], fon:[] },
+            compativeis: { prop:[], genre:[], lexico:[], prag:[], fon:[] }
+          },
+          {
+            titulo: 'Reconhecer ironia e humor em textos diversos', exata: true,
+            principal: { prop:['P07'], genre:['G01'], lexico:['L05'], prag:[], fon:[] },
+            compativeis: { prop:[], genre:[], lexico:[], prag:[], fon:[] }
+          },
+          {
+            titulo: 'Reconhecer representações sociais', exata: true,
+            principal: { prop:['P10'], genre:['G05'], lexico:['L03'], prag:[], fon:[] },
+            compativeis: { prop:[], genre:[], lexico:[], prag:[], fon:[] }
+          },
+          {
+            titulo: 'Comentar uma produção artística', exata: true,
+            principal: { prop:['P11'], genre:['G02'], lexico:[], prag:[], fon:['F03','F02','F05','F07'] },
+            compativeis: { prop:[], genre:[], lexico:[], prag:[], fon:[] }
+          },
+          {
+            titulo: 'Apresentar a trajetória e o posicionamento de uma pessoa entrevistada', exata: true,
+            principal: { prop:['P12'], genre:['G03'], lexico:[], prag:['PR05'], fon:['F04'] },
+            compativeis: { prop:[], genre:[], lexico:[], prag:[], fon:[] }
+          },
+          {
+            titulo: 'Interpretar humor e ironia como formas de crítica social', exata: true,
+            principal: { prop:['P13'], genre:['G07'], lexico:[], prag:['PR06','PR07'], fon:[] },
+            compativeis: { prop:[], genre:[], lexico:[], prag:[], fon:[] }
+          }
+        ]
+      }
+    },
+
+    /* A biblioteca do B1.1 contém exclusivamente os itens utilizados pela
+       matriz definitiva. Os conteúdos restantes da versão anterior foram
+       eliminados, sem forçar associações artificiais. */
+    ITEMS: [
+      // PROPÓSITOS — CLC
+      { id:'P01', cat:'prop', label:'Comentar um conteúdo cultural ou midiático', temas:['midia','opiniao'] },
+      { id:'P02', cat:'prop', label:'Expressar e justificar opiniões', temas:['opiniao'] },
+      { id:'P03', cat:'prop', label:'Concordar e discordar com argumentos simples', temas:['opiniao'] },
+      { id:'P04', cat:'prop', label:'Identificar o ponto de vista de um texto ou personagem', temas:['representacao','opiniao'] },
+      { id:'P06', cat:'prop', label:'Citar e parafrasear o que alguém disse', temas:['citacao'] },
+      { id:'P09', cat:'prop', label:'Comparar práticas culturais', temas:['representacao'] },
+
+      // PROPÓSITOS — PLC
+      { id:'P07', cat:'prop', label:'Reconhecer ironia e humor em textos diversos', temas:['ironia','midia'] },
+      { id:'P08', cat:'prop', label:'Analisar imagens e enquadramentos do Brasil na mídia', temas:['midia','representacao'] },
+      { id:'P10', cat:'prop', label:'Reconhecer representações sociais', temas:['representacao'] },
+      { id:'P11', cat:'prop', label:'Comentar uma produção artística', temas:['musica','periferia'] },
+      { id:'P12', cat:'prop', label:'Apresentar a trajetória e o posicionamento de uma pessoa entrevistada', temas:['citacao','representacao','musica'] },
+      { id:'P13', cat:'prop', label:'Interpretar humor e ironia como formas de crítica social', temas:['ironia','opiniao'] },
+
+      // GÊNEROS
+      { id:'G01', cat:'genre', label:'Post/meme de rede social', temas:['midia','ironia'] },
+      { id:'G02', cat:'genre', label:'Canção (funk, rap, repente)', temas:['musica','periferia'] },
+      { id:'G03', cat:'genre', label:'Entrevista curta com artista', temas:['musica','representacao','citacao'] },
+      { id:'G04', cat:'genre', label:'Podcast/programa de rádio', temas:['midia','citacao'] },
+      { id:'G05', cat:'genre', label:'Cena de telenovela', temas:['representacao'] },
+      { id:'G06', cat:'genre', label:'Texto/vídeo de opinião', temas:['opiniao','midia'] },
+      { id:'G07', cat:'genre', label:'Tirinha/charge', temas:['ironia','opiniao'] },
+      { id:'G08', cat:'genre', label:'Comentário de internet (thread, resposta a post)', temas:['midia','opiniao'] },
+      { id:'G09', cat:'genre', label:'Notícia curta (previsões, projeções)', temas:['midia'] },
+      { id:'G10', cat:'genre', label:'Texto de opinião', temas:['opiniao','representacao'] },
+      { id:'G11', cat:'genre', label:'Quadro', temas:['representacao'] },
+      { id:'G12', cat:'genre', label:'Capa de mídia', temas:['midia','representacao'] },
+
+      // LÉXICO-GRAMATICAIS
+      { id:'L01', cat:'lexico', status:'E', label:'Discurso direto e indireto — verbos dicendi e de opinião: <em>disse que, afirma que, segundo X, de acordo com Y</em>', temas:['citacao'] },
+      { id:'L02', cat:'lexico', status:'E', label:'Conectores argumentativos: causa <em>(porque, já que, pois)</em>, consequência <em>(por isso, portanto)</em>, oposição e concessão <em>(mas, no entanto, embora, apesar de, por outro lado)</em>', temas:['opiniao'] },
+      { id:'L03', cat:'lexico', status:'E', label:'Voz passiva — orientada à compreensão e leitura crítica: <em>o funk é criminalizado, a periferia é representada como…</em>', temas:['representacao','periferia'] },
+      { id:'L04', cat:'lexico', status:'E', label:'Paráfrase e citação: <em>ou seja, isto é, em outras palavras, segundo</em>', temas:['citacao'] },
+      { id:'L05', cat:'lexico', status:'E', label:'Léxico de mídia e cultura digital: <em>meme, trend, cancelamento, fake news, influencer, like</em>', temas:['midia'] },
+      { id:'L06', cat:'lexico', status:'A', label:'Pronomes indefinidos: <em>alguém, ninguém, algo, nada, tudo, qualquer</em>', temas:['opiniao'] },
+      { id:'L08', cat:'lexico', status:'S', label:'Pretérito perfeito composto <em>(tenho visto, tenho percebido)</em>', temas:['opiniao','midia'] },
+      { id:'L09', cat:'lexico', status:'S', label:'Futuro do presente simples em registro jornalístico e formal', temas:['midia','citacao'] },
+      { id:'L10', cat:'lexico', label:'Marcadores de comparação e avaliação: <em>enquanto, ao contrário de, do mesmo modo, semelhante, diferente, mais/menos</em>', temas:['representacao','opiniao'] },
+      { id:'L11', cat:'lexico', label:'Concordância, discordância e atenuação: <em>concordo em parte, entendo o ponto, no entanto, não vejo dessa forma</em>', temas:['opiniao'] },
+
+      // PRAGMÁTICO-DISCURSIVOS
+      { id:'PR01', cat:'prag', label:'Estratégias de tomada de posição <em>(na minha opinião, acho que, discordo porque…)</em>', temas:['opiniao'] },
+      { id:'PR04', cat:'prag', label:'Marcas de ponto de vista e modalização: <em>segundo o texto, o autor considera que, parece, sugere, apresenta como, critica, valoriza</em>', temas:['representacao','opiniao'] },
+      { id:'PR05', cat:'prag', label:'Marcadores de trajetória: <em>origem, formação, carreira, obra, influência, território, no início, depois, atualmente</em>', temas:['citacao','representacao'] },
+      { id:'PR06', cat:'prag', label:'Duplo sentido e implícito', temas:['ironia'] },
+      { id:'PR07', cat:'prag', label:'Estruturas como <em>a charge critica…, o humor resulta de…, isso sugere que…</em>', temas:['ironia','opiniao'] },
+
+      // FONÉTICO-FONOLÓGICOS
+      { id:'F01', cat:'fon', subgroup:'INTELIGIBILIDADE', label:'Palavras heterotônicas em português e em espanhol — grafia semelhante, sílaba tônica divergente: <em>polícia, democracia, burocrata</em>', temas:['opiniao','prosodia_base'] },
+      { id:'F02', cat:'fon', subgroup:'GRAFIA–SOM', label:'Ditongação na fala espontânea: inserção de glide [j] após vogal em coda, sem correspondência na grafia <em>(arroz → [aˈʁojz], nasci, faz)</em>', temas:['musica','prosodia_base'] },
+      { id:'F03', cat:'fon', subgroup:'GRAFIA–SOM', label:'Monotongação na fala espontânea: /ow/ → [o] <em>(ouro, roupa)</em>; /ej/ → [e] <em>(beijo, manteiga)</em>', temas:['musica','prosodia_base'] },
+      { id:'F04', cat:'fon', subgroup:'GRAFIA–SOM', label:'Epêntese: o PB insere vogais para desfazer grupos consonantais que o PE mantém <em>(pneu, advogado, psicologia)</em>', temas:['prosodia_base'] },
+      { id:'F05', cat:'fon', subgroup:'VARIAÇÃO', label:'Representação da oralidade na escrita: como o rap e o funk registram traços fonéticos na ortografia <em>(tô, tá, num, cê, véi, mó)</em>', temas:['musica','periferia'] },
+      { id:'F07', cat:'fon', subgroup:'VARIAÇÃO', label:'Variedades estigmatizadas como entrada para reflexão sobre norma, variação e preconceito linguístico', temas:['periferia','representacao'] }
+    ]
+  },
+
+  // ======================================================================
+  // MÓDULO B1.2 · Agir no Brasil e no espaço lusófono: projetos, inserção e engajamento
+  // Eixo: Circulação, vínculos e participação social
+  // ======================================================================
+  'B1.2': {
+    codigo: 'B1.2',
+    titulo: 'Agir no Brasil e no espaço lusófono: projetos, inserção e engajamento',
+    eixo: 'Circulação, vínculos e participação social',
+    storageKey: 'progressao_b1_2_organizador_v1',
+
+    TEMAS: {
+      PROF: 'profissional',
+      FORM: 'formal',
+      ENG:  'engajamento',
+      AMB:  'ambiente',
+      ARG:  'argumentacao',
+      HIP:  'hipoteses',
+      ACON: 'aconselhar',
+      BASE: 'prosodia_base'
+    },
+
+    NOMES_TEMAS: {
+      profissional:  'mundo profissional e candidaturas',
+      formal:        'registro formal e textos formais',
+      engajamento:   'engajamento e movimentos sociais',
+      ambiente:      'ecologia e meio ambiente',
+      argumentacao:  'argumentação e debate',
+      hipoteses:     'hipóteses e cenários futuros',
+      aconselhar:    'aconselhamento e sugestão',
+      prosodia_base: 'prosódia de base'
+    },
+
+    // Curva temática sugerida para B1.2: da inserção profissional e escrita formal à argumentação e ao engajamento cidadão
+    CURVA: [
+      ['profissional'],                   // aula 1
+      ['profissional', 'formal'],         // aula 2
+      ['formal'],                         // aula 3
+      ['formal', 'argumentacao'],         // aula 4
+      ['argumentacao'],                   // aula 5
+      ['hipoteses', 'argumentacao'],      // aula 6
+      ['aconselhar'],                     // aula 7
+      ['engajamento'],                    // aula 8
+      ['engajamento', 'ambiente'],        // aula 9
+      ['ambiente', 'argumentacao']        // aula 10
+    ],
+
+    ITEMS: [
+      // PROPÓSITOS
+      { id:'P01', cat:'prop', label:'Redigir e interpretar textos formais',                  temas:['formal'] },
+      { id:'P02', cat:'prop', label:'Apresentar-se profissionalmente',                        temas:['profissional'] },
+      { id:'P03', cat:'prop', label:'Candidatar-se a vaga, estágio ou voluntariado',          temas:['profissional','engajamento'] },
+      { id:'P04', cat:'prop', label:'Construir hipóteses e cenários futuros',                 temas:['hipoteses'] },
+      { id:'P05', cat:'prop', label:'Contrastar ideias e posicionar-se em debates',           temas:['argumentacao'] },
+      { id:'P06', cat:'prop', label:'Aconselhar e sugerir',                                   temas:['aconselhar'] },
+      { id:'P07', cat:'prop', label:'Argumentar sobre questões sociais e cidadãs',            temas:['argumentacao','engajamento'] },
+      { id:'P08', cat:'prop', label:'Escrever e falar sobre projetos e planos',              temas:['engajamento','profissional'] },
+
+      // GÊNEROS
+      { id:'G01', cat:'genre', label:'E-mail formal',                                         temas:['formal','profissional'] },
+      { id:'G02', cat:'genre', label:'Currículo',                                             temas:['profissional'] },
+      { id:'G03', cat:'genre', label:'Carta de motivação',                                    temas:['profissional','formal'] },
+      { id:'G04', cat:'genre', label:'Perfil profissional (LinkedIn)',                        temas:['profissional'] },
+      { id:'G05', cat:'genre', label:'Anúncio de vaga',                                       temas:['profissional'] },
+      { id:'G06', cat:'genre', label:'Manifesto',                                             temas:['engajamento','argumentacao'] },
+      { id:'G07', cat:'genre', label:'Petição curta',                                         temas:['engajamento','argumentacao'] },
+      { id:'G08', cat:'genre', label:'Texto de apresentação de projeto social ou ambiental',  temas:['engajamento','ambiente'] },
+
+      // LÉXICO-GRAMATICAIS [E]
+      { id:'L01', cat:'lexico', status:'E', label:'Futuro do presente simples em registro formal: <em>farão, será, haverá</em>', temas:['formal','hipoteses'] },
+      { id:'L02', cat:'lexico', status:'E', label:'Sistema completo do subjuntivo (articulação): presente + imperfeito + futuro', temas:['hipoteses','argumentacao'] },
+      { id:'L03', cat:'lexico', status:'E', label:'Conectores de argumentação: <em>embora, apesar de, no entanto, por outro lado, visto que, dado que</em>', temas:['argumentacao'] },
+      { id:'L04', cat:'lexico', status:'E', label:'Contraste entre registro formal e informal: léxico, sintaxe, tom e marcas de polidez', temas:['formal','profissional'] },
+      { id:'L05', cat:'lexico', status:'E', label:'Estruturação de texto formal: abertura, desenvolvimento, encerramento (coesão textual)', temas:['formal'] },
+      { id:'L06', cat:'lexico', status:'E', label:'Léxico: mundo acadêmico e profissional',   temas:['profissional'] },
+      { id:'L07', cat:'lexico', status:'E', label:'Léxico: movimentos sociais',               temas:['engajamento'] },
+      { id:'L08', cat:'lexico', status:'E', label:'Léxico: ecologia e meio ambiente',         temas:['ambiente','engajamento'] },
+      { id:'L09', cat:'lexico', status:'E', label:'Léxico: candidaturas e contratos',         temas:['profissional','formal'] },
+      // [A]
+      { id:'L10', cat:'lexico', status:'A', label:'Formação de palavras por prefixação e sufixação <em>(reescrever, desigualdade, antirracismo, pós-graduação, organização, ativista)</em>', temas:['engajamento','argumentacao'] },
+      { id:'L11', cat:'lexico', status:'A', label:'Colocação pronominal com pronomes átonos — reconhecimento em textos formais; produção apenas das formas mais frequentes: <em>me, te, se, o/a, nos</em>', temas:['formal'] },
+      // [S]
+      { id:'L12', cat:'lexico', status:'S', label:'Pronomes objeto indireto: reconhecimento de <em>lhe/lhes</em> em contextos formais e em contraste com <em>para ele/para ela/para eles/para elas</em>', temas:['formal'] },
+      { id:'L13', cat:'lexico', status:'S', label:'Orações condicionais com <em>se</em>: reconhecimento de hipótese e consequência <em>(se eu pudesse, viajaria; se chover, fico em casa)</em>', temas:['hipoteses'] },
+
+      // PRAGMÁTICOS
+      { id:'PR01', cat:'prag', label:'Estratégias de argumentação escrita e oral',                        temas:['argumentacao'] },
+      { id:'PR02', cat:'prag', label:'Construção de posição com evidência e justificativa',               temas:['argumentacao'] },
+      { id:'PR03', cat:'prag', label:'Persuasão em contexto formal',                                      temas:['argumentacao','formal'] },
+      { id:'PR04', cat:'prag', label:'Formulação de pedidos e recomendações institucionais',              temas:['formal','aconselhar'] },
+      { id:'PR05', cat:'prag', label:'Adequação de tom, léxico e estrutura ao interlocutor e ao gênero',  temas:['formal','profissional'] },
+
+      // FONÉTICOS — Inteligibilidade
+      { id:'F01', cat:'fon', subgroup:'INTELIGIBILIDADE', label:'Simulação de situações de fala pública em contextos formais: o aprendiz assume o papel de locutor diante de interlocutores que fazem perguntas (seminário, entrevista, apresentação de projeto)', temas:['profissional','argumentacao','prosodia_base'] },
+      { id:'F02', cat:'fon', subgroup:'INTELIGIBILIDADE', label:'Mediação: um aprendiz atua como locutor e outro como intérprete — compreensão precisa e reemissão clara do conteúdo', temas:['argumentacao','prosodia_base'] },
+      // Grafia–som
+      { id:'F03', cat:'fon', subgroup:'GRAFIA–SOM', label:'Par mínimo -am vs. -ão: <em>chegaram [ɐ]</em> (passado) vs. <em>chegarão [ɐ̃w̃]</em> (futuro) — a confusão compromete a compreensão temporal', temas:['hipoteses','prosodia_base'] },
+      { id:'F04', cat:'fon', subgroup:'GRAFIA–SOM', label:'Homófonos com grafias distintas: <em>cheque/xeque, mal/mau, acender/ascender, conserto/concerto, sessão/seção/cessão</em>', temas:['formal','prosodia_base'] },
+      { id:'F05', cat:'fon', subgroup:'GRAFIA–SOM', label:'Acentuação gráfica em oxítonas, paroxítonas e proparoxítonas: vocabulário do registro formal e acadêmico <em>(científico, acadêmico, político, público, autônomo)</em>', temas:['formal','profissional','prosodia_base'] }
+    ]
+  }
+
+};
+
+
+const CATEGORIAS_INFO = {
+  prop:   { ordem:1 },
+  genre:  { ordem:2 },
+  lexico: { ordem:3 },
+  prag:   { ordem:4 },
+  fon:    { ordem:5 }
+};
+
+/* Arquitetura do módulo em três camadas:
+   - Superior (fixa, não representada como items): dimensão sociocultural
+   - Intermediária: propósitos ↔ gêneros (interdependência)
+   - Inferior: recursos léxico-gramaticais, pragmáticos, fonético-fonológicos
+   A leitura das afinidades é sempre de cima para baixo. */
+const CAMADAS = {
+  autonomo: 'autonoma',
+  prop:   'intermediaria',
+  genre:  'intermediaria',
+  lexico: 'inferior',
+  prag:   'inferior',
+  fon:    'inferior'
+};
+
+/* =========================================================================
+   ESTADO — um STATE separado por módulo, alternáveis via abas
+   ========================================================================= */
+const CURSOS = ['CLC', 'PLC'];
+const NUM_AULAS = 10;
+const MODULOS_DISPONIVEIS = ['A1.1', 'A1.2', 'A2.1', 'A2.2', 'B1.1', 'B1.2'];
+
+// Módulo ativo (persistido entre sessões)
+let moduloAtivo = localStorage.getItem('progressao_modulo_ativo') || 'A1.1';
+if (!MODULOS_DISPONIVEIS.includes(moduloAtivo)) moduloAtivo = 'A1.1';
+
+// Estados independentes por módulo
+const STATES = {};
+MODULOS_DISPONIVEIS.forEach(key => {
+  STATES[key] = {
+    aulas: {
+      CLC: Array.from({length: NUM_AULAS}, () => []),
+      PLC: Array.from({length: NUM_AULAS}, () => [])
+    },
+    customItems: [],
+    aulaFocada: null,
+    itemSelecionado: null
+  };
+});
+
+// Getters convenientes para o módulo atualmente ativo
+function STATE()       { return STATES[moduloAtivo]; }
+function MOD()         { return MODULOS[moduloAtivo]; }
+function ITEMS_BASE()  { return MOD().ITEMS; }
+function NOMES_TEMAS() { return MOD().NOMES_TEMAS; }
+function TEMAS_MOD()   { return MOD().TEMAS; }
+function CURVA_MOD()   { return MOD().CURVA || []; }
+
+function ESQUELETO_MOD() { return MOD().ESQUELETO || null; }
+
+
+function esqueletoUsaCombinacoesExatas() {
+  return ['combinacoes-exatas', 'sequencia-exata'].includes(ESQUELETO_MOD()?.modo);
+}
+
+function sequenciaDoCurso(curso) {
+  const esqueleto = ESQUELETO_MOD();
+  if (!esqueleto) return [];
+  if (esqueleto.sequencias && Array.isArray(esqueleto.sequencias[curso])) {
+    return esqueleto.sequencias[curso];
+  }
+  if (esqueleto.aulas && Array.isArray(esqueleto.aulas[curso])) {
+    return esqueleto.aulas[curso].filter(Boolean);
+  }
+  return [];
+}
+
+function idsOrdenadosDaEstrutura(estrutura) {
+  if (!estrutura) return [];
+  const ordem = ['prop','genre','lexico','prag','fon'];
+  const ids = [];
+  ordem.forEach(cat => {
+    (estrutura.principal?.[cat] || []).forEach(id => ids.push(id));
+    (estrutura.compativeis?.[cat] || []).forEach(id => {
+      if (!ids.includes(id)) ids.push(id);
+    });
+  });
+  return ids;
+}
+
+function indiceCurricularDaLinha(curso, aula, ignorarAutonomoAtual = false) {
+  let indice = -1;
+  for (let i = 0; i <= aula; i++) {
+    const ehAutonoma = aulaTemConteudoAutonomo(curso, i);
+    if (ehAutonoma && !(ignorarAutonomoAtual && i === aula)) continue;
+    indice += 1;
+  }
+  return indice;
+}
+
+function estruturaReconhecidaNaCelula(curso, aula) {
+  const ids = new Set(
+    STATE().aulas[curso][aula]
+      .filter(inst => !itemEhAutonomo(inst.itemId))
+      .map(inst => inst.itemId)
+  );
+  if (!ids.size) return null;
+  let melhor = null;
+  let melhorPontuacao = 0;
+  sequenciaDoCurso(curso).forEach((estrutura, indice) => {
+    const idsEstrutura = idsDaEstrutura(estrutura);
+    let pontuacao = 0;
+    ids.forEach(id => { if (idsEstrutura.has(id)) pontuacao += 1; });
+    if (pontuacao > melhorPontuacao) {
+      melhorPontuacao = pontuacao;
+      melhor = { estrutura, indice };
+    }
+  });
+  return melhor;
+}
+
+function estruturaCurricularPrevista(curso, aula, ignorarAutonomoAtual = false) {
+  if (!ignorarAutonomoAtual && aulaTemConteudoAutonomo(curso, aula)) return null;
+  const reconhecida = estruturaReconhecidaNaCelula(curso, aula);
+  if (reconhecida) return reconhecida.estrutura;
+  const indice = indiceCurricularDaLinha(curso, aula, ignorarAutonomoAtual);
+  return sequenciaDoCurso(curso)[indice] || null;
+}
+
+function estruturaDaAula(curso, aula) {
+  return estruturaCurricularPrevista(curso, aula, false);
+}
+
+function idsDaEstrutura(estrutura) {
+  const ids = new Set();
+  if (!estrutura) return ids;
+  ['principal','compativeis'].forEach(nivel => {
+    const grupo = estrutura[nivel] || {};
+    Object.values(grupo).forEach(lista => (lista || []).forEach(id => ids.add(id)));
+  });
+  return ids;
+}
+
+function estruturaContemItem(estrutura, itemId) {
+  return idsDaEstrutura(estrutura).has(itemId);
+}
+
+function itensCoocorremNoEsqueleto(itemA, itemB) {
+  if (!ESQUELETO_MOD()) return false;
+  return CURSOS.some(curso =>
+    sequenciaDoCurso(curso).some(estrutura =>
+      estruturaContemItem(estrutura, itemA) && estruturaContemItem(estrutura, itemB)
+    )
+  );
+}
+function STORAGE_KEY() { return MOD().storageKey; }
+
+let DRAGGING = null;  // { tipo:'biblioteca'|'aula', itemId, origem?:{curso,aula,instanceId} }
+
+let UID_SEQ = 0;
+const CATS_VALIDAS = new Set(['autonomo','prop','genre','lexico','prag','fon']);
+
+const ITENS_AUTONOMOS_BASE = Object.freeze([
+  { id:'AUTO_AVALIACAO', cat:'autonomo', label:'Avaliação', temas:[], autonomo:true },
+  { id:'AUTO_EVENTO', cat:'autonomo', label:'Evento', temas:[], autonomo:true }
+]);
+const PERCURSO_MODULOS = {
+  'A1.1':'descobrir', 'A1.2':'circular', 'A2.1':'viver',
+  'A2.2':'vincular-se', 'B1.1':'interpretar', 'B1.2':'agir'
+};
+
+const HISTORICOS = {};
+MODULOS_DISPONIVEIS.forEach(key => HISTORICOS[key] = { undo:[], redo:[] });
+const LIMITE_HISTORICO = 50;
+
+function uid(prefix = 'id') {
+  if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+    return prefix + '_' + window.crypto.randomUUID();
+  }
+  UID_SEQ += 1;
+  return prefix + '_' + Date.now().toString(36) + '_' + UID_SEQ.toString(36);
+}
+
+function textoSemHTML(valor) {
+  const temp = document.createElement('div');
+  temp.innerHTML = String(valor ?? '');
+  return (temp.textContent || '').replace(/\s+/g, ' ').trim();
+}
+
+/* Renderiza apenas texto e <em>; qualquer outro elemento é convertido em texto.
+   Os rótulos da base são internos. Conteúdos próprios/importados usam texto puro. */
+function inserirRotuloSeguro(destino, rotulo, permitirEnfase = false) {
+  destino.replaceChildren();
+  if (!permitirEnfase) {
+    destino.textContent = String(rotulo ?? '');
+    return;
+  }
+  const template = document.createElement('template');
+  template.innerHTML = String(rotulo ?? '');
+  const copiar = (origem, alvo) => {
+    origem.childNodes.forEach(no => {
+      if (no.nodeType === Node.TEXT_NODE) {
+        alvo.appendChild(document.createTextNode(no.textContent));
+      } else if (no.nodeType === Node.ELEMENT_NODE && no.tagName === 'EM') {
+        const em = document.createElement('em');
+        copiar(no, em);
+        alvo.appendChild(em);
+      } else {
+        alvo.appendChild(document.createTextNode(no.textContent || ''));
+      }
+    });
+  };
+  copiar(template.content, destino);
+}
+
+function refEscopada(itemId, modulo = moduloAtivo) {
+  return modulo + ':' + itemId;
+}
+
+function idLocalDaRef(ref, moduloEsperado) {
+  if (typeof ref !== 'string' || !ref.trim()) throw new Error('Referência de conteúdo inválida.');
+  const valor = ref.trim();
+  const pos = valor.indexOf(':');
+  if (pos < 0) return valor; // compatibilidade com exportações v1
+  const escopo = valor.slice(0, pos);
+  const local = valor.slice(pos + 1);
+  if (escopo !== moduloEsperado || !local) {
+    throw new Error('O arquivo contém referências de outro módulo.');
+  }
+  return local;
+}
+
+function normalizarCustomItem(item, modulo = moduloAtivo) {
+  if (!item || typeof item !== 'object') return null;
+  let id;
+  try { id = idLocalDaRef(item.id || uid('C'), modulo); } catch(e) { return null; }
+  const cat = CATS_VALIDAS.has(item.cat) ? item.cat : null;
+  const label = textoSemHTML(item.label || item.labelText || '')
+    .replace(/\s*\(meu\)\s*$/i, '')
+    .slice(0, 500);
+  if (!cat || !label) return null;
+  const temasPermitidos = new Set(Object.values(MODULOS[modulo].TEMAS || {}));
+  const temas = Array.isArray(item.temas)
+    ? [...new Set(item.temas.filter(t => temasPermitidos.has(t)))]
+    : [];
+  const normalizado = { id, cat, label, temas, custom: true };
+  if (cat === 'fon' && item.subgroup) normalizado.subgroup = textoSemHTML(item.subgroup).slice(0, 80);
+  if (['E','A','S'].includes(item.status)) normalizado.status = item.status;
+  return normalizado;
+}
+
+
+
+function normalizarAulas(aulas) {
+  const resultado = { CLC:[], PLC:[] };
+  CURSOS.forEach(curso => {
+    const origem = aulas && Array.isArray(aulas[curso]) ? aulas[curso] : [];
+    resultado[curso] = Array.from({length:NUM_AULAS}, (_, indice) => {
+      const itens = Array.isArray(origem[indice]) ? origem[indice] : [];
+      const vistos = new Set();
+      return itens.map(inst => {
+        if (!inst || typeof inst.itemId !== 'string' || vistos.has(inst.itemId)) return null;
+        vistos.add(inst.itemId);
+        return {
+          instanceId: typeof inst.instanceId === 'string' && inst.instanceId ? inst.instanceId : novoId(),
+          itemId: inst.itemId
+        };
+      }).filter(Boolean);
+    });
+  });
+  return resultado;
+}
+
+function snapshotEstado(modulo = moduloAtivo) {
+  return JSON.parse(JSON.stringify({
+    aulas: STATES[modulo].aulas,
+    customItems: STATES[modulo].customItems
+  }));
+}
+
+function registrarHistorico() {
+  const historico = HISTORICOS[moduloAtivo];
+  historico.undo.push(snapshotEstado());
+  if (historico.undo.length > LIMITE_HISTORICO) historico.undo.shift();
+  historico.redo = [];
+  atualizarBotoesHistorico();
+}
+
+function restaurarSnapshot(snapshot) {
+  if (!snapshot) return;
+  STATE().aulas = normalizarAulas(snapshot.aulas);
+  STATE().customItems = Array.isArray(snapshot.customItems)
+    ? snapshot.customItems.map(item => normalizarCustomItem(item, moduloAtivo)).filter(Boolean)
+    : [];
+  STATE().aulaFocada = null;
+  STATE().itemSelecionado = null;
+  salvar();
+  renderBiblioteca();
+  renderGrade();
+  atualizarMatches();
+}
+
+function desfazer() {
+  const historico = HISTORICOS[moduloAtivo];
+  if (!historico.undo.length) return;
+  historico.redo.push(snapshotEstado());
+  restaurarSnapshot(historico.undo.pop());
+  atualizarBotoesHistorico();
+  toast('Alteração desfeita');
+}
+
+function refazer() {
+  const historico = HISTORICOS[moduloAtivo];
+  if (!historico.redo.length) return;
+  historico.undo.push(snapshotEstado());
+  restaurarSnapshot(historico.redo.pop());
+  atualizarBotoesHistorico();
+  toast('Alteração refeita');
+}
+
+function atualizarBotoesHistorico() {
+  const undo = document.getElementById('btn-desfazer');
+  const redo = document.getElementById('btn-refazer');
+  if (undo) undo.disabled = HISTORICOS[moduloAtivo].undo.length === 0;
+  if (redo) redo.disabled = HISTORICOS[moduloAtivo].redo.length === 0;
+}
+
+
+/* =========================================================================
+   SALVAMENTO
+   ========================================================================= */
+function salvar() {
+  try {
+    localStorage.setItem(STORAGE_KEY(), JSON.stringify(STATE()));
+  } catch(e) { console.warn('Falha ao salvar:', e); }
+}
+
+function carregar() {
+  // Carrega o estado de CADA módulo a partir de sua própria storage key
+  MODULOS_DISPONIVEIS.forEach(key => {
+    try {
+      const raw = localStorage.getItem(MODULOS[key].storageKey);
+      if (raw) {
+        const loaded = JSON.parse(raw);
+        if (loaded.aulas && loaded.aulas.CLC && loaded.aulas.PLC) STATES[key].aulas = normalizarAulas(loaded.aulas);
+        if (Array.isArray(loaded.customItems)) {
+          STATES[key].customItems = loaded.customItems
+            .map(item => normalizarCustomItem(item, key))
+            .filter(Boolean);
+        }
+      }
+    } catch(e) { console.warn('Falha ao carregar módulo', key, ':', e); }
+  });
+}
+
+/* =========================================================================
+   UTILITÁRIOS
+   ========================================================================= */
+function todosItens() {
+  return [...ITEMS_BASE(), ...ITENS_AUTONOMOS_BASE, ...STATE().customItems];
+}
+
+function itemEhAutonomo(itemOuId) {
+  const item = typeof itemOuId === 'string' ? getItem(itemOuId) : itemOuId;
+  return !!item && item.cat === 'autonomo';
+}
+
+function aulaTemConteudoAutonomo(curso, aula) {
+  return STATE().aulas[curso][aula].some(inst => itemEhAutonomo(inst.itemId));
+}
+
+function cursoTemTipoAutonomo(curso, itemId, ignorarInstanceId = null) {
+  return STATE().aulas[curso].some(aulaItens => aulaItens.some(inst =>
+    inst.itemId === itemId && inst.instanceId !== ignorarInstanceId
+  ));
+}
+
+function itemAutonomoBase(item) {
+  return !!item && ITENS_AUTONOMOS_BASE.some(base => base.id === item.id);
+}
+
+/* Um conteúdo curricular deixa de aparecer na biblioteca assim que possui
+   uma instância em qualquer aula. Avaliação e Evento permanecem disponíveis
+   até que cada disciplina tenha usado uma ocorrência. */
+function idsUsadosNasAulas() {
+  const usados = new Set();
+  CURSOS.forEach(curso => {
+    STATE().aulas[curso].forEach(aulaItens => {
+      aulaItens.forEach(inst => usados.add(inst.itemId));
+    });
+  });
+  return usados;
+}
+
+function itemEstaEmUso(itemId) {
+  return idsUsadosNasAulas().has(itemId);
+}
+
+function itensDisponiveisNaBiblioteca() {
+  const usados = idsUsadosNasAulas();
+  return todosItens().filter(item => {
+    if (itemAutonomoBase(item)) {
+      return CURSOS.some(curso => !cursoTemTipoAutonomo(curso, item.id));
+    }
+    return !usados.has(item.id);
+  });
+}
+
+function getItem(id) {
+  return todosItens().find(i => i.id === id);
+}
+
+function novoId() {
+  return uid('inst');
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+
+let CONTEXTO_ESCOLHA_AULA = null;
+
+function abrirEscolhaTipoAula(curso, aula) {
+  const dialog = document.getElementById('tipo-aula-dialog');
+  if (!dialog) {
+    gerarCombinacao(curso, aula, { substituirAutonoma:true });
+    return;
+  }
+  CONTEXTO_ESCOLHA_AULA = { curso, aula };
+  const estrutura = estruturaCurricularPrevista(curso, aula, true);
+  const contexto = document.getElementById('tipo-aula-contexto');
+  if (contexto) contexto.textContent = curso + ' · Aula ' + (aula + 1) + '. Escolha o tipo de aula; avaliações e eventos deslocam automaticamente a progressão curricular seguinte.';
+  const comboTexto = document.getElementById('tipo-aula-combinacao-texto');
+  if (comboTexto) comboTexto.textContent = estrutura
+    ? 'Aplicar: ' + (estrutura.titulo || 'próxima combinação prevista na matriz') + '.'
+    : 'Não há outra combinação curricular prevista para esta posição.';
+
+  const botaoCurricular = dialog.querySelector('[data-tipo-aula="curricular"]');
+  const botaoAvaliacao = dialog.querySelector('[data-tipo-aula="avaliacao"]');
+  const botaoEvento = dialog.querySelector('[data-tipo-aula="evento"]');
+  if (botaoCurricular) botaoCurricular.disabled = !estrutura;
+  if (botaoAvaliacao) botaoAvaliacao.disabled = cursoTemTipoAutonomo(curso, 'AUTO_AVALIACAO') &&
+    !STATE().aulas[curso][aula].some(inst => inst.itemId === 'AUTO_AVALIACAO');
+  if (botaoEvento) botaoEvento.disabled = cursoTemTipoAutonomo(curso, 'AUTO_EVENTO') &&
+    !STATE().aulas[curso][aula].some(inst => inst.itemId === 'AUTO_EVENTO');
+
+  if (typeof dialog.showModal === 'function') dialog.showModal();
+  else dialog.setAttribute('open', '');
+}
+
+function fecharEscolhaTipoAula() {
+  const dialog = document.getElementById('tipo-aula-dialog');
+  CONTEXTO_ESCOLHA_AULA = null;
+  if (!dialog) return;
+  if (typeof dialog.close === 'function') dialog.close();
+  else dialog.removeAttribute('open');
+}
+
+function marcarAulaAutonoma(curso, aula, itemId) {
+  const item = getItem(itemId);
+  if (!item || !itemEhAutonomo(item)) return;
+  const instanciaAtual = STATE().aulas[curso][aula].find(inst => inst.itemId === itemId);
+  if (instanciaAtual && STATE().aulas[curso][aula].length === 1) {
+    toast('Esta aula já está marcada como ' + textoSemHTML(item.label) + '.');
+    return;
+  }
+  if (cursoTemTipoAutonomo(curso, itemId, instanciaAtual?.instanceId || null)) {
+    toast(textoSemHTML(item.label) + ' já foi prevista para ' + curso + '.');
+    return;
+  }
+  const devolvidos = STATE().aulas[curso][aula].filter(inst => !itemEhAutonomo(inst.itemId)).length;
+  registrarHistorico();
+  STATE().aulas[curso][aula] = [criarInstanciaPara(curso, aula, itemId)];
+  STATE().aulaFocada = null;
+  STATE().itemSelecionado = null;
+  salvar();
+  renderBiblioteca();
+  renderGrade();
+  atualizarMatches();
+  toast(textoSemHTML(item.label) + ' prevista para ' + curso + ' · Aula ' + (aula + 1) +
+    (devolvidos ? ' · conteúdos anteriores devolvidos à biblioteca' : '') + '.');
+}
+
+function aplicarEscolhaTipoAula(acao) {
+  const contexto = CONTEXTO_ESCOLHA_AULA;
+  fecharEscolhaTipoAula();
+  if (!contexto || acao === 'cancelar') return;
+  if (acao === 'curricular') {
+    gerarCombinacao(contexto.curso, contexto.aula, { substituirAutonoma:true });
+  } else if (acao === 'avaliacao') {
+    marcarAulaAutonoma(contexto.curso, contexto.aula, 'AUTO_AVALIACAO');
+  } else if (acao === 'evento') {
+    marcarAulaAutonoma(contexto.curso, contexto.aula, 'AUTO_EVENTO');
+  }
+}
+
+document.querySelectorAll('[data-tipo-aula]').forEach(botao => {
+  botao.addEventListener('click', () => aplicarEscolhaTipoAula(botao.dataset.tipoAula));
+});
+const dialogTipoAula = document.getElementById('tipo-aula-dialog');
+if (dialogTipoAula) {
+  dialogTipoAula.addEventListener('cancel', e => {
+    e.preventDefault();
+    fecharEscolhaTipoAula();
+  });
+}
+
+function localizarInstancia(instanceId) {
+  for (const curso of CURSOS) {
+    for (let aula = 0; aula < NUM_AULAS; aula++) {
+      const instancia = STATE().aulas[curso][aula].find(inst => inst.instanceId === instanceId);
+      if (instancia) return { curso, aula, instancia };
+    }
+  }
+  return null;
+}
+
+
+function criarInstanciaPara(curso, aula, itemId) {
+  return { instanceId: novoId(), itemId };
+}
+
+/* =========================================================================
+   RENDER — BIBLIOTECA
+   ========================================================================= */
+function renderBiblioteca() {
+  // Limpar bodies
+  ['autonomo','prop','genre','lexico','prag','fon'].forEach(cat => {
+    document.getElementById('cat-' + cat + '-body').replaceChildren();
+  });
+
+  // Organizar apenas os conteúdos ainda não usados em nenhuma aula.
+  const porCat = { autonomo:[], prop:[], genre:[], lexico:[], prag:[], fon:[] };
+  itensDisponiveisNaBiblioteca().forEach(it => {
+    if (porCat[it.cat]) porCat[it.cat].push(it);
+  });
+
+  // Renderizar cada categoria
+  ['autonomo','prop','genre','lexico','prag','fon'].forEach(cat => {
+    const body = document.getElementById('cat-' + cat + '-body');
+
+    // Fonéticos: agrupar por subgroup
+    if (cat === 'fon') {
+      const subgroups = {};
+      porCat[cat].forEach(it => {
+        const sg = it.subgroup || 'OUTROS';
+        if (!subgroups[sg]) subgroups[sg] = [];
+        subgroups[sg].push(it);
+      });
+      Object.keys(subgroups).forEach(sg => {
+        const h = document.createElement('div');
+        h.className = 'fon-subgroup';
+        h.textContent = sg;
+        body.appendChild(h);
+        subgroups[sg].forEach(it => body.appendChild(criarElementoItem(it, false)));
+      });
+    } else {
+      porCat[cat].forEach(it => body.appendChild(criarElementoItem(it, false)));
+    }
+
+    if (!porCat[cat].length) {
+      const esgotada = document.createElement('div');
+      esgotada.className = 'bib-esgotada';
+      esgotada.textContent = cat === 'autonomo'
+        ? 'As opções autônomas já foram utilizadas. Para repeti-las, adicione uma nova ocorrência abaixo.'
+        : 'Todos os conteúdos desta categoria já foram distribuídos.';
+      body.appendChild(esgotada);
+    }
+
+    // Inclusão rápida de conteúdo próprio na categoria atual
+    const addDiv = document.createElement('div');
+    addDiv.className = 'add-custom';
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.maxLength = 500;
+    input.placeholder = 'Escrever novo conteúdo…';
+    input.setAttribute('aria-label', 'Novo conteúdo em ' + cat);
+    const addBtn = document.createElement('button');
+    addBtn.type = 'button';
+    addBtn.textContent = 'Adicionar';
+    const adicionar = () => adicionarConteudoRapido(cat, input);
+    addBtn.addEventListener('click', adicionar);
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        adicionar();
+      }
+    });
+    addDiv.append(input, addBtn);
+    body.appendChild(addDiv);
+  });
+
+  // Reaplicar a busca atual após cada atualização da biblioteca.
+  aplicarBuscaBiblioteca();
+
+  // Aplicar destaque de matches baseado no DRAGGING ou na aulaFocada
+  atualizarMatches();
+}
+
+function criarElementoItem(item, emAula, instanceId) {
+  const div = document.createElement('div');
+  div.className = 'item cat-' + item.cat;
+  if (emAula) div.classList.add('in-aula');
+  div.draggable = true;
+  div.tabIndex = 0;
+  div.setAttribute('role', 'button');
+  div.setAttribute('aria-label', textoSemHTML(item.label));
+  div.dataset.itemId = item.id;
+  if (instanceId) div.dataset.instanceId = instanceId;
+
+  // Marcar como selecionado se for o item em foco atual
+  const sel = STATE().itemSelecionado;
+  if (sel && sel.itemId === item.id) {
+    if (emAula && sel.origem === 'aula' && sel.instanceId === instanceId) {
+      div.classList.add('selecionado');
+    } else if (!emAula && sel.origem === 'biblioteca') {
+      div.classList.add('selecionado');
+    }
+  }
+
+
+  if (['E','A','S'].includes(item.status)) {
+    const status = document.createElement('span');
+    status.className = 'tag-inline ' + ({E:'te', A:'ta', S:'ts'}[item.status]);
+    status.textContent = item.status;
+    status.title = ({E:'Essencial', A:'Ampliação', S:'Sensibilização'}[item.status]);
+    div.appendChild(status);
+  }
+
+  const label = document.createElement('span');
+  label.className = 'it-label';
+  inserirRotuloSeguro(label, item.label, !item.custom);
+  div.appendChild(label);
+
+  if (item.custom) {
+    const marker = document.createElement('span');
+    marker.className = 'custom-marker';
+    marker.textContent = '(meu)';
+    marker.title = 'Conteúdo próprio';
+    div.appendChild(marker);
+  }
+
+  // Controle para remover da aula ou apagar um conteúdo próprio da biblioteca
+
+  const mostrarDel = emAula || (!emAula && item.custom);
+  let delButton = null;
+  if (mostrarDel) {
+    delButton = document.createElement('button');
+    delButton.type = 'button';
+    delButton.className = 'del-btn';
+    delButton.title = emAula ? 'Remover da aula' : 'Apagar conteúdo próprio';
+    delButton.setAttribute('aria-label', delButton.title);
+    delButton.textContent = '×';
+    div.appendChild(delButton);
+  }
+
+  // Em customizado da biblioteca, sinalizar visualmente e mostrar X
+  if (!emAula && item.custom) div.classList.add('in-aula', 'custom-biblioteca');
+
+  const acionarSelecao = () => selecionarItem(item.id, emAula ? 'aula' : 'biblioteca',
+    emAula ? {
+      curso: div.closest('.aula').dataset.curso,
+      aula: parseInt(div.closest('.aula').dataset.aula, 10),
+      instanceId: instanceId
+    } : {});
+
+  // Click em item: seleciona (mantém destaques até próxima ação)
+  div.addEventListener('click', e => {
+    if (e.target.closest('.del-btn')) return;
+    e.stopPropagation();
+    acionarSelecao();
+  });
+  div.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('.del-btn')) {
+      e.preventDefault();
+      acionarSelecao();
+    }
+  });
+
+  // Drag events
+  div.addEventListener('dragstart', e => {
+    if (emAula) {
+      DRAGGING = {
+        tipo: 'aula',
+        itemId: item.id,
+        origem: {
+          curso: div.closest('.aula').dataset.curso,
+          aula: parseInt(div.closest('.aula').dataset.aula, 10),
+          instanceId: instanceId
+        }
+      };
+    } else {
+      DRAGGING = { tipo: 'biblioteca', itemId: item.id };
+    }
+    div.classList.add('dragging');
+    e.dataTransfer.effectAllowed = 'copyMove';
+    try { e.dataTransfer.setData('text/plain', item.id); } catch(err){}
+    atualizarMatches();
+  });
+
+  div.addEventListener('dragend', () => {
+    div.classList.remove('dragging');
+    DRAGGING = null;
+    document.querySelectorAll('.aula.drop-active').forEach(a => a.classList.remove('drop-active'));
+    atualizarMatches();
+  });
+
+
+  // Botão remover
+  if (delButton) {
+    delButton.addEventListener('click', e => {
+      e.stopPropagation();
+      if (emAula) {
+        const curso = div.closest('.aula').dataset.curso;
+        const aula = parseInt(div.closest('.aula').dataset.aula, 10);
+        registrarHistorico();
+        STATE().aulas[curso][aula] = STATE().aulas[curso][aula].filter(i => i.instanceId !== instanceId);
+        const s = STATE().itemSelecionado;
+        if (s && s.origem === 'aula' && s.instanceId === instanceId) STATE().itemSelecionado = null;
+      } else if (item.custom) {
+        if (!confirm('Apagar este conteúdo próprio? Ele será removido de todas as aulas.')) return;
+        registrarHistorico();
+        STATE().customItems = STATE().customItems.filter(ci => ci.id !== item.id);
+        CURSOS.forEach(c => {
+          STATE().aulas[c] = STATE().aulas[c].map(aulaItens => aulaItens.filter(i => i.itemId !== item.id));
+        });
+        if (STATE().itemSelecionado && STATE().itemSelecionado.itemId === item.id) STATE().itemSelecionado = null;
+      }
+      salvar();
+      renderBiblioteca();
+      renderGrade();
+      atualizarMatches();
+    });
+  }
+
+  return div;
+}
+
+function adicionarConteudoRapido(cat, input) {
+  if (!CATS_VALIDAS.has(cat) || !input) return;
+  const label = String(input.value || '').replace(/\s+/g, ' ').trim().slice(0, 500);
+  if (!label) {
+    input.focus();
+    toast('Digite o novo conteúdo');
+    return;
+  }
+  const normalizado = label.toLocaleLowerCase('pt-BR');
+  const iguais = todosItens().filter(it =>
+    it.cat === cat && textoSemHTML(it.label).toLocaleLowerCase('pt-BR') === normalizado
+  );
+  const igualAindaDisponivel = iguais.some(it => !itemEstaEmUso(it.id));
+  if (igualAindaDisponivel) {
+    toast('Este conteúdo já está disponível na biblioteca');
+    input.select();
+    return;
+  }
+  // Se todas as ocorrências iguais já estiverem em uso, uma nova cópia
+  // própria é permitida: é assim que o professor decide repetir o conteúdo.
+  registrarHistorico();
+  STATE().customItems.push({
+    id: uid('C_' + cat),
+    cat,
+    label,
+    temas: [],
+    custom: true
+  });
+  input.value = '';
+  salvar();
+  renderBiblioteca();
+  renderGrade();
+  atualizarMatches();
+  toast('Conteúdo próprio adicionado');
+}
+
+function toggleCat(header) {
+  const fechada = header.parentElement.classList.toggle('fechada');
+  header.setAttribute('aria-expanded', String(!fechada));
+}
+
+/* =========================================================================
+   RENDER — GRADE
+   ========================================================================= */
+function renderGrade() {
+  const tabela = document.getElementById('grade-tabela');
+  // Remover aulas existentes (manter só os 3 headers)
+  [...tabela.querySelectorAll('.aula-num, .aula')].forEach(el => el.remove());
+
+  for (let a = 0; a < NUM_AULAS; a++) {
+    // Número
+    const num = document.createElement('div');
+    num.className = 'aula-num';
+    num.appendChild(document.createTextNode(String(a + 1)));
+    const numLabel = document.createElement('span');
+    numLabel.textContent = 'Aula';
+    num.appendChild(numLabel);
+    const parBtn = document.createElement('button');
+    parBtn.type = 'button';
+    parBtn.className = 'btn-par';
+    parBtn.textContent = 'Par';
+    parBtn.title = esqueletoUsaCombinacoesExatas() ? 'Aplicar as combinações manuais de CLC e PLC na mesma linha' : 'Sugerir um par articulado para CLC e PLC nesta aula';
+    parBtn.setAttribute('aria-label', 'Sugerir par CLC–PLC para a aula ' + (a + 1));
+    parBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      gerarPar(a);
+    });
+    num.appendChild(parBtn);
+    tabela.appendChild(num);
+
+    // CLC
+    tabela.appendChild(criarAula('CLC', a));
+    // PLC
+    tabela.appendChild(criarAula('PLC', a));
+  }
+  atualizarBotoesHistorico();
+}
+
+function criarAula(curso, aula) {
+  const div = document.createElement('div');
+  div.className = 'aula';
+  div.dataset.curso = curso;
+  div.dataset.aula = aula;
+  if (STATE().aulaFocada && STATE().aulaFocada.curso === curso && STATE().aulaFocada.aula === aula) {
+    div.classList.add('focada');
+  }
+
+  const tools = document.createElement('div');
+  tools.className = 'aula-tools';
+  const sugerirBtn = document.createElement('button');
+  sugerirBtn.type = 'button';
+  sugerirBtn.className = 'btn-sugerir';
+  sugerirBtn.textContent = 'Sugerir';
+  sugerirBtn.title = esqueletoUsaCombinacoesExatas() ? 'Escolher entre combinação curricular, avaliação ou evento' : 'Completar a aula com uma combinação curricular coerente';
+  sugerirBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    abrirEscolhaTipoAula(curso, aula);
+  });
+  tools.appendChild(sugerirBtn);
+  div.appendChild(tools);
+
+  const items = STATE().aulas[curso][aula];
+  const instanciasAutonomas = items.filter(inst => itemEhAutonomo(inst.itemId));
+
+  if (instanciasAutonomas.length) {
+    div.classList.add('aula-autonoma-ativa');
+    sugerirBtn.disabled = false;
+    sugerirBtn.textContent = 'Alterar';
+    sugerirBtn.title = 'Alterar entre combinação curricular, avaliação ou evento';
+
+    const card = document.createElement('section');
+    card.className = 'aula-autonoma-card';
+    card.setAttribute('aria-label', 'Aula autônoma');
+    const titulo = document.createElement('div');
+    titulo.className = 'aula-autonoma-titulo';
+    titulo.textContent = 'Aula autônoma';
+    card.appendChild(titulo);
+    instanciasAutonomas.forEach(inst => {
+      const item = getItem(inst.itemId);
+      if (item) card.appendChild(criarElementoItem(item, true, inst.instanceId));
+    });
+    const nota = document.createElement('div');
+    nota.className = 'aula-autonoma-nota';
+    nota.textContent = 'A progressão curricular seguinte foi deslocada automaticamente.';
+    card.appendChild(nota);
+    div.appendChild(card);
+  } else {
+    const grupos = [
+      { chave:'prop', titulo:'Propósitos', categorias:new Set(['prop']) },
+      { chave:'genre', titulo:'Gêneros', categorias:new Set(['genre']) },
+      { chave:'recursos', titulo:'Recursos linguísticos', categorias:new Set(['lexico','prag','fon']) }
+    ];
+    const secoes = document.createElement('div');
+    secoes.className = 'aula-secoes';
+    grupos.forEach(grupo => {
+      const secao = document.createElement('section');
+      secao.className = 'aula-secao aula-secao-' + grupo.chave;
+      secao.setAttribute('aria-label', grupo.titulo);
+      const cabecalho = document.createElement('div');
+      cabecalho.className = 'aula-secao-header';
+      cabecalho.textContent = grupo.titulo;
+      const conteudo = document.createElement('div');
+      conteudo.className = 'aula-secao-items';
+      const instancias = items.filter(inst => {
+        const item = getItem(inst.itemId);
+        return item && grupo.categorias.has(item.cat);
+      });
+      if (!instancias.length) {
+        const vazio = document.createElement('div');
+        vazio.className = 'aula-secao-vazia';
+        vazio.textContent = 'arraste aqui';
+        conteudo.appendChild(vazio);
+      } else {
+        instancias.forEach(inst => {
+          const item = getItem(inst.itemId);
+          if (item) conteudo.appendChild(criarElementoItem(item, true, inst.instanceId));
+        });
+      }
+      secao.append(cabecalho, conteudo);
+      secoes.appendChild(secao);
+    });
+    div.appendChild(secoes);
+  }
+
+  // Timer para diferenciar click simples de duplo-clique (evita flicker de foco)
+  let _clickTimer = null;
+
+  // Click para focar (com pequeno delay para não brigar com dblclick)
+  div.addEventListener('click', e => {
+    if (e.target.closest('.item')) return;
+    if (_clickTimer) {
+      clearTimeout(_clickTimer);
+      _clickTimer = null;
+      return;  // segundo clique: deixa o dblclick tratar
+    }
+    _clickTimer = setTimeout(() => {
+      _clickTimer = null;
+      focarAula(curso, aula);
+    }, 230);
+  });
+
+  // Duplo clique mantido como atalho secundário para o botão Sugerir
+  div.addEventListener('dblclick', e => {
+    if (e.target.closest('.item')) return;
+    e.preventDefault();
+    if (_clickTimer) { clearTimeout(_clickTimer); _clickTimer = null; }
+    abrirEscolhaTipoAula(curso, aula);
+  });
+
+  // Drag & drop
+  div.addEventListener('dragover', e => {
+    if (!DRAGGING) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = DRAGGING.tipo === 'aula' ? 'move' : 'copy';
+    div.classList.add('drop-active');
+  });
+  div.addEventListener('dragleave', e => {
+    if (!e.relatedTarget || !div.contains(e.relatedTarget)) div.classList.remove('drop-active');
+  });
+  div.addEventListener('drop', e => {
+    e.preventDefault();
+    div.classList.remove('drop-active');
+    if (!DRAGGING) return;
+    const { itemId, tipo, origem } = DRAGGING;
+    const itemArrastado = getItem(itemId);
+    if (!itemArrastado) return;
+
+    const arrastadoEhAutonomoBase = itemAutonomoBase(itemArrastado);
+    const instanciaIgnorada = tipo === 'aula' && origem.curso === curso ? origem.instanceId : null;
+    if (arrastadoEhAutonomoBase && cursoTemTipoAutonomo(curso, itemArrastado.id, instanciaIgnorada)) {
+      toast(textoSemHTML(itemArrastado.label) + ' já foi prevista para ' + curso + '.');
+      return;
+    }
+
+    if (tipo === 'aula' && origem.curso === curso && origem.aula === aula) return;
+    if (STATE().aulas[curso][aula].some(i => i.itemId === itemId)) {
+      toast(itemEhAutonomo(itemArrastado) ? 'Esta aula já está marcada dessa forma.' : 'Este conteúdo já está na aula.');
+      return;
+    }
+
+    const destinoAntes = [...STATE().aulas[curso][aula]];
+    const destinoEraAutonomo = destinoAntes.some(inst => itemEhAutonomo(inst.itemId));
+    const arrastadoEhAutonomo = itemEhAutonomo(itemArrastado);
+
+    registrarHistorico();
+
+    let instanciaParaInserir;
+    if (tipo === 'aula') {
+      const instanciaMovida = STATE().aulas[origem.curso][origem.aula].find(i => i.instanceId === origem.instanceId);
+      if (!instanciaMovida) {
+        HISTORICOS[moduloAtivo].undo.pop();
+        atualizarBotoesHistorico();
+        return;
+      }
+      STATE().aulas[origem.curso][origem.aula] = STATE().aulas[origem.curso][origem.aula]
+        .filter(i => i.instanceId !== origem.instanceId);
+      instanciaParaInserir = { instanceId: instanciaMovida.instanceId, itemId: instanciaMovida.itemId };
+    } else {
+      instanciaParaInserir = criarInstanciaPara(curso, aula, itemId);
+    }
+
+    let mensagem = '';
+    if (arrastadoEhAutonomo) {
+      const devolvidos = destinoAntes.filter(inst => !itemEhAutonomo(inst.itemId)).length;
+      STATE().aulas[curso][aula] = [instanciaParaInserir];
+      STATE().itemSelecionado = null;
+      mensagem = 'Aula marcada como ' + textoSemHTML(itemArrastado.label) +
+        (devolvidos ? '. ' + devolvidos + ' conteúdo' + (devolvidos === 1 ? '' : 's') + ' voltou' + (devolvidos === 1 ? '' : 'aram') + ' à biblioteca.' : '.');
+    } else if (destinoEraAutonomo) {
+      STATE().aulas[curso][aula] = [instanciaParaInserir];
+      STATE().itemSelecionado = null;
+      mensagem = 'A aula voltou ao planejamento curricular.';
+    } else {
+      STATE().aulas[curso][aula].push(instanciaParaInserir);
+    }
+
+    DRAGGING = null;
+    salvar();
+    renderBiblioteca();
+    renderGrade();
+    atualizarMatches();
+    if (mensagem) toast(mensagem);
+  });
+
+  return div;
+}
+
+/* =========================================================================
+   FOCO EM AULA + MATCHES
+   ========================================================================= */
+function focarAula(curso, aula) {
+  // Focar aula limpa a seleção de item (contextos mutuamente exclusivos)
+  STATE().itemSelecionado = null;
+  if (STATE().aulaFocada && STATE().aulaFocada.curso === curso && STATE().aulaFocada.aula === aula) {
+    // Clicar de novo desfoca
+    STATE().aulaFocada = null;
+  } else {
+    STATE().aulaFocada = { curso, aula };
+  }
+  renderBiblioteca();
+  renderGrade();
+  atualizarMatches();
+}
+
+/* Selecionar um item por clique — os destaques permanecem até nova ação.
+   origem: 'biblioteca' | 'aula'
+   contexto: para aula, inclui { curso, aula, instanceId } */
+function selecionarItem(itemId, origem, contexto = {}) {
+  const sel = STATE().itemSelecionado;
+  const mesmoItem = sel &&
+    sel.itemId === itemId &&
+    sel.origem === origem &&
+    sel.instanceId === contexto.instanceId &&
+    sel.curso === contexto.curso &&
+    sel.aula === contexto.aula;
+
+  if (mesmoItem) {
+    // Clicar de novo no mesmo item desseleciona
+    STATE().itemSelecionado = null;
+  } else {
+    STATE().itemSelecionado = {
+      itemId,
+      origem,
+      curso: contexto.curso,
+      aula: contexto.aula,
+      instanceId: contexto.instanceId
+    };
+    // Seleção é mutuamente exclusiva com foco de aula
+    STATE().aulaFocada = null;
+  }
+  renderBiblioteca();
+  renderGrade();
+  atualizarMatches();
+}
+
+/* =========================================================================
+   COMBINAÇÕES AUTOMÁTICAS
+   - no A1.1, orientadas pela matriz manual invisível;
+   - sugestão de uma aula;
+   - sugestão articulada do par CLC–PLC.
+   A escolha é determinística e utiliza somente conteúdos ainda não
+   distribuídos. Repetições são sempre decisões manuais do professor.
+   ========================================================================= */
+function limiteRecorrencia(cat) {
+  const demandaSemestral = { prop:10, genre:10, lexico:20, prag:6, fon:7 };
+  const pisoRecorrencia  = { prop:2,  genre:2,  lexico:3,  prag:2, fon:3 };
+  const total = Math.max(1, todosItens().filter(it => it.cat === cat && (!it.custom || (it.temas || []).length)).length);
+  return Math.max(pisoRecorrencia[cat], Math.ceil(demandaSemestral[cat] / total));
+}
+
+function usoTematicoGlobal() {
+  const uso = {};
+  CURSOS.forEach(curso => STATE().aulas[curso].forEach(instancias => instancias.forEach(inst => {
+    const it = getItem(inst.itemId);
+    if (it && Array.isArray(it.temas)) it.temas.forEach(t => uso[t] = (uso[t] || 0) + 1);
+  })));
+  return uso;
+}
+
+function temaDoPar(aula) {
+  const contagem = {};
+  CURSOS.forEach(curso => STATE().aulas[curso][aula].forEach(inst => {
+    const it = getItem(inst.itemId);
+    if (!it || !Array.isArray(it.temas)) return;
+    const peso = ['prop','genre','prag'].includes(it.cat) ? 3 : 1;
+    it.temas.forEach(t => {
+      if (t !== TEMAS_MOD().BASE) contagem[t] = (contagem[t] || 0) + peso;
+    });
+  }));
+  const existente = Object.keys(contagem)
+    .sort((a,b) => contagem[b] - contagem[a] || a.localeCompare(b))[0];
+  if (existente) return { tema:existente, origem:'aulas atuais' };
+
+  const uso = usoTematicoGlobal();
+  const curva = CURVA_MOD()[aula] || [];
+  const daCurva = [...curva].sort((a,b) => (uso[a] || 0) - (uso[b] || 0) || a.localeCompare(b))[0];
+  if (daCurva) return { tema:daCurva, origem:'curva sugerida' };
+
+  const geral = Object.values(TEMAS_MOD())
+    .filter(t => t !== TEMAS_MOD().BASE)
+    .sort((a,b) => (uso[a] || 0) - (uso[b] || 0) || a.localeCompare(b))[0];
+  return { tema:geral || null, origem:'equilíbrio temático' };
+}
+
+
+function calcularCoberturaInterna(curso, aulaIgnorada = null) {
+  const usoNoCurso = {};
+  const usoGlobal = {};
+  const usoTemasCurso = {};
+  CURSOS.forEach(c => {
+    for (let i = 0; i < NUM_AULAS; i++) {
+      if (c === curso && i === aulaIgnorada) continue;
+      STATE().aulas[c][i].forEach(inst => {
+        usoGlobal[inst.itemId] = (usoGlobal[inst.itemId] || 0) + 1;
+        if (c !== curso) return;
+        usoNoCurso[inst.itemId] = (usoNoCurso[inst.itemId] || 0) + 1;
+        const it = getItem(inst.itemId);
+        if (it && Array.isArray(it.temas)) {
+          it.temas.forEach(t => usoTemasCurso[t] = (usoTemasCurso[t] || 0) + 1);
+        }
+      });
+    }
+  });
+  const essenciaisPendentes = new Set(
+    ITEMS_BASE().filter(it => it.status === 'E' && !(usoNoCurso[it.id] > 0)).map(it => it.id)
+  );
+  const aindaNaoMobilizados = new Set(
+    ITEMS_BASE().filter(it => !(usoNoCurso[it.id] > 0)).map(it => it.id)
+  );
+  return { usoNoCurso, usoGlobal, usoTemasCurso, essenciaisPendentes, aindaNaoMobilizados };
+}
+
+function planejarCombinacao(curso, aula, opcoes = {}) {
+  const cursoParalelo = curso === 'CLC' ? 'PLC' : 'CLC';
+  const categorias = ['prop','genre','lexico','prag','fon'];
+  const idsEvitar = opcoes.idsEvitar instanceof Set ? opcoes.idsEvitar : new Set(opcoes.idsEvitar || []);
+  const estrutura = opcoes.estruturaOverride || estruturaDaAula(curso, aula);
+
+  // Nos módulos com matriz exata, a sugestão reproduz a combinação manual
+  // daquela célula. Conteúdos já colocados são preservados; conteúdos já
+  // distribuídos em outra aula não são repetidos automaticamente.
+  if (esqueletoUsaCombinacoesExatas()) {
+    if (!estrutura) {
+      return {
+        temaAncora: null,
+        origemTema: 'matriz manual',
+        novos: [],
+        matrizExata: true,
+        semMatriz: true,
+        titulo: ''
+      };
+    }
+    const idsMatriz = idsOrdenadosDaEstrutura(estrutura);
+    const jaNaAulaExata = new Set(STATE().aulas[curso][aula].map(inst => inst.itemId));
+    const usadosGlobalmenteExatos = idsUsadosNasAulas();
+    const faltantes = idsMatriz.filter(id => !jaNaAulaExata.has(id));
+    const indisponiveis = faltantes.filter(id => usadosGlobalmenteExatos.has(id) || idsEvitar.has(id));
+    const desconhecidos = faltantes.filter(id => !getItem(id));
+    const novos = faltantes
+      .filter(id => !usadosGlobalmenteExatos.has(id) && !idsEvitar.has(id))
+      .map(id => getItem(id))
+      .filter(Boolean);
+    return {
+      temaAncora: null,
+      origemTema: 'matriz manual',
+      novos,
+      matrizExata: true,
+      semMatriz: false,
+      titulo: estrutura.titulo || '',
+      totalMatriz: idsMatriz.length,
+      faltantes: faltantes.length,
+      indisponiveis,
+      desconhecidos
+    };
+  }
+
+  // A cobertura é calculada internamente e orienta as sugestões sem criar
+  // novos controles ou relatórios para o professor.
+  const cobertura = calcularCoberturaInterna(curso, aula);
+  const { usoNoCurso, usoTemasCurso } = cobertura;
+
+  const itensParalelos = new Set(STATE().aulas[cursoParalelo][aula].map(inst => inst.itemId));
+  const jaNaAula = new Set(STATE().aulas[curso][aula].map(inst => inst.itemId));
+  const usadosGlobalmente = idsUsadosNasAulas();
+  const contagemTemasAtuais = {};
+  STATE().aulas[curso][aula].forEach(inst => {
+    const it = getItem(inst.itemId);
+    if (!it || !Array.isArray(it.temas)) return;
+    const peso = ['prop','genre','prag'].includes(it.cat) ? 3 : 1;
+    it.temas.forEach(t => {
+      if (t !== TEMAS_MOD().BASE) contagemTemasAtuais[t] = (contagemTemasAtuais[t] || 0) + peso;
+    });
+  });
+
+  let temaAncora = opcoes.temaAncora || Object.keys(contagemTemasAtuais)
+    .sort((a,b) => contagemTemasAtuais[b] - contagemTemasAtuais[a] || a.localeCompare(b))[0] || null;
+  let origemTema = opcoes.temaAncora ? (opcoes.origemTema || 'tema compartilhado') : (temaAncora ? 'aula atual' : '');
+
+  if (!temaAncora) {
+    const familia = CURVA_MOD()[aula] || [];
+    temaAncora = [...familia]
+      .sort((a,b) => (usoTemasCurso[a] || 0) - (usoTemasCurso[b] || 0) || a.localeCompare(b))[0] || null;
+    if (temaAncora) origemTema = 'curva sugerida';
+  }
+  if (!temaAncora) {
+    temaAncora = Object.values(TEMAS_MOD())
+      .filter(t => t !== TEMAS_MOD().BASE)
+      .sort((a,b) => (usoTemasCurso[a] || 0) - (usoTemasCurso[b] || 0) || a.localeCompare(b))[0] || null;
+    if (temaAncora) origemTema = 'tema menos trabalhado';
+  }
+  if (!temaAncora) return { temaAncora:null, origemTema:'', novos:[] };
+
+  const contaNaAula = { prop:0, genre:0, lexico:0, prag:0, fon:0 };
+  STATE().aulas[curso][aula].forEach(inst => {
+    const it = getItem(inst.itemId);
+    if (it && contaNaAula[it.cat] !== undefined) contaNaAula[it.cat] += 1;
+  });
+
+  const alvosPadrao = {
+    prop: 1,
+    genre: 1,
+    lexico: 2,
+    prag: 1,
+    fon: 1
+  };
+  const alvosEsqueleto = estrutura ? Object.fromEntries(
+    categorias.map(cat => {
+      const associados = new Set([
+        ...(estrutura.principal?.[cat] || []),
+        ...(estrutura.compativeis?.[cat] || [])
+      ]);
+      return [cat, Math.min(alvosPadrao[cat], associados.size)];
+    })
+  ) : null;
+  const alvos = opcoes.alvos || alvosEsqueleto || {
+    prop: 1,
+    genre: 1,
+    lexico: 2,
+    prag: (aula % 2 === 0 || aula === NUM_AULAS - 1) ? 1 : 0,
+    fon:  (aula % 2 === 1 || aula === 0) ? 1 : 0
+  };
+  const familiaCurva = new Set(CURVA_MOD()[aula] || []);
+  const ordemStatus = { E:0, A:1, S:2 };
+
+  const selecionar = (cat, quantidade) => {
+    if (quantidade <= 0) return [];
+    const limite = limiteRecorrencia(cat);
+    const principaisEsqueleto = estrutura?.principal?.[cat] || [];
+    const compativeisEsqueleto = estrutura?.compativeis?.[cat] || [];
+    // Inclui conteúdos próprios tematicamente associados.
+    const candidatos = todosItens().filter(it => {
+      if (it.cat !== cat || jaNaAula.has(it.id) || usadosGlobalmente.has(it.id) || idsEvitar.has(it.id)) return false;
+      if (it.custom && !(it.temas || []).length) return false;
+      if (!estrutura) return true;
+      return principaisEsqueleto.includes(it.id) || compativeisEsqueleto.includes(it.id);
+    });
+    const pontuar = it => {
+      const temas = Array.isArray(it.temas) ? it.temas : [];
+      const ancora = temas.includes(temaAncora);
+      const baseFon = cat === 'fon' && temas.includes(TEMAS_MOD().BASE);
+      const curva = temas.some(t => familiaCurva.has(t));
+      const uso = usoNoCurso[it.id] || 0;
+      let score = ancora ? 0 : baseFon ? 8 : curva ? 14 : 35;
+      const indicePrincipal = principaisEsqueleto.indexOf(it.id);
+      const indiceCompativel = compativeisEsqueleto.indexOf(it.id);
+      const ehPrincipalEsqueleto = indicePrincipal >= 0;
+      const ehCompativelEsqueleto = indiceCompativel >= 0;
+      if (estrutura) {
+        if (ehPrincipalEsqueleto) score -= 170 - Math.min(indicePrincipal, 20) * 2;
+        else if (ehCompativelEsqueleto) score -= 72 - Math.min(indiceCompativel, 20);
+        else score += 70;
+      }
+      score += uso * 10;
+      score += (ordemStatus[it.status] ?? 3) * 2;
+      // Cobertura implícita: prioriza conteúdos ainda não mobilizados,
+      // sobretudo os essenciais, sem quebrar a coerência temática da aula.
+      if (cobertura.aindaNaoMobilizados.has(it.id)) score -= 8;
+      if (cobertura.essenciaisPendentes.has(it.id)) score -= 18 + Math.round((aula / Math.max(1, NUM_AULAS - 1)) * 12);
+      const usoGlobal = cobertura.usoGlobal[it.id] || 0;
+      if (usoGlobal > 1) score += (usoGlobal - 1) * 2;
+      if (uso >= limite) score += 35 + (uso - limite) * 15;
+      if (itensParalelos.has(it.id) && !ehPrincipalEsqueleto) score += 14;
+      if (idsEvitar.has(it.id) && !ehPrincipalEsqueleto) score += ['prop','genre'].includes(cat) ? 80 : 32;
+      return score;
+    };
+    candidatos.sort((a,b) => pontuar(a) - pontuar(b) || a.id.localeCompare(b.id));
+    return candidatos.slice(0, quantidade);
+  };
+
+  const novos = [];
+  categorias.forEach(cat => {
+    const faltam = Math.max(0, (alvos[cat] || 0) - contaNaAula[cat]);
+    selecionar(cat, faltam).forEach(it => {
+      if (!jaNaAula.has(it.id)) {
+        jaNaAula.add(it.id);
+        novos.push(it);
+      }
+    });
+  });
+  return { temaAncora, origemTema, novos };
+}
+
+function aplicarPlano(curso, aula, plano) {
+  plano.novos.forEach(it => STATE().aulas[curso][aula].push(criarInstanciaPara(curso, aula, it.id)));
+}
+
+function gerarCombinacao(curso, aula, opcoes = {}) {
+  const eraAutonoma = aulaTemConteudoAutonomo(curso, aula);
+  if (eraAutonoma && !opcoes.substituirAutonoma) {
+    abrirEscolhaTipoAula(curso, aula);
+    return;
+  }
+
+  let historicoRegistrado = false;
+  if (eraAutonoma && opcoes.substituirAutonoma) {
+    registrarHistorico();
+    historicoRegistrado = true;
+    STATE().aulas[curso][aula] = [];
+  }
+
+  const plano = planejarCombinacao(curso, aula);
+
+  if (plano.matrizExata) {
+    if (plano.semMatriz) {
+      if (historicoRegistrado) {
+        const snapshot = HISTORICOS[moduloAtivo].undo.pop();
+        if (snapshot) restaurarSnapshot(snapshot);
+      }
+      toast('Esta posição não possui outra combinação curricular na matriz do módulo ativo.');
+      return;
+    }
+    if (plano.desconhecidos?.length) {
+      if (historicoRegistrado) {
+        const snapshot = HISTORICOS[moduloAtivo].undo.pop();
+        if (snapshot) restaurarSnapshot(snapshot);
+      }
+      toast('A matriz contém conteúdos que não foram encontrados na biblioteca.');
+      return;
+    }
+    if (!plano.novos.length) {
+      if (historicoRegistrado) {
+        const snapshot = HISTORICOS[moduloAtivo].undo.pop();
+        if (snapshot) restaurarSnapshot(snapshot);
+      }
+      if (plano.indisponiveis?.length) {
+        toast('Os conteúdos que faltam já foram distribuídos em outras aulas. Para repeti-los, adicione uma nova ocorrência manualmente.');
+      } else {
+        toast('A combinação predefinida desta aula já está completa.');
+      }
+      return;
+    }
+    if (!historicoRegistrado) registrarHistorico();
+    aplicarPlano(curso, aula, plano);
+    STATE().aulaFocada = { curso, aula };
+    salvar();
+    renderBiblioteca();
+    renderGrade();
+    atualizarMatches();
+    const aviso = plano.indisponiveis?.length
+      ? ' · ' + plano.indisponiveis.length + ' conteúdo(s) já usado(s) não foram repetidos'
+      : '';
+    toast('Matriz aplicada — ' + (plano.titulo || ('Aula ' + (aula + 1))) + ' (+' + plano.novos.length + ')' + aviso);
+    return;
+  }
+
+  if (!plano.temaAncora || !plano.novos.length) {
+    if (historicoRegistrado) {
+      const snapshot = HISTORICOS[moduloAtivo].undo.pop();
+      if (snapshot) restaurarSnapshot(snapshot);
+    }
+    toast(!plano.temaAncora ? 'Não foi possível identificar um tema para esta aula.' : 'Não há novos conteúdos disponíveis para completar esta aula.');
+    return;
+  }
+  if (!historicoRegistrado) registrarHistorico();
+  aplicarPlano(curso, aula, plano);
+  STATE().aulaFocada = { curso, aula };
+  salvar();
+  renderBiblioteca();
+  renderGrade();
+  atualizarMatches();
+  const nomeTema = NOMES_TEMAS()[plano.temaAncora] || plano.temaAncora;
+  toast('Sugestão aplicada — ' + nomeTema + ' (+' + plano.novos.length + ')');
+}
+
+function indiceCurricularDoPar(aula) {
+  let indice = -1;
+  for (let i = 0; i <= aula; i++) {
+    if (aulaTemConteudoAutonomo('CLC', i) || aulaTemConteudoAutonomo('PLC', i)) continue;
+    indice += 1;
+  }
+  return indice;
+}
+
+function estruturasDoPar(aula) {
+  const indice = indiceCurricularDoPar(aula);
+  return {
+    indice,
+    CLC: sequenciaDoCurso('CLC')[indice] || null,
+    PLC: sequenciaDoCurso('PLC')[indice] || null
+  };
+}
+
+function proximaLinhaDisponivelParaPar(aulaInicial) {
+  for (let aula = aulaInicial; aula < NUM_AULAS; aula++) {
+    if (aulaTemConteudoAutonomo('CLC', aula) || aulaTemConteudoAutonomo('PLC', aula)) continue;
+    const estruturas = estruturasDoPar(aula);
+    if (estruturas.CLC && estruturas.PLC) return aula;
+  }
+  return -1;
+}
+
+function gerarPar(aula) {
+  let aulaAlvo = aula;
+  const linhaOriginalAutonoma = aulaTemConteudoAutonomo('CLC', aula) || aulaTemConteudoAutonomo('PLC', aula);
+  if (linhaOriginalAutonoma) {
+    aulaAlvo = proximaLinhaDisponivelParaPar(aula + 1);
+    if (aulaAlvo < 0) {
+      toast('Não há outra linha disponível com combinações para CLC e PLC.');
+      return;
+    }
+  }
+
+  if (esqueletoUsaCombinacoesExatas()) {
+    const estruturasPar = estruturasDoPar(aulaAlvo);
+    if (!estruturasPar.CLC || !estruturasPar.PLC) {
+      toast('Não há duas combinações curriculares previstas para formar um par nesta posição.');
+      return;
+    }
+    const planoCLC = planejarCombinacao('CLC', aulaAlvo, { estruturaOverride: estruturasPar.CLC });
+    const idsReservadosCLC = new Set(planoCLC.novos.map(it => it.id));
+    const planoPLC = planejarCombinacao('PLC', aulaAlvo, { idsEvitar: idsReservadosCLC, estruturaOverride: estruturasPar.PLC });
+    const planosDefinidos = [planoCLC, planoPLC].filter(p => p.matrizExata && !p.semMatriz);
+
+    if (!planosDefinidos.length) {
+      toast('Esta linha não possui combinações predefinidas na matriz do módulo ativo.');
+      return;
+    }
+    const desconhecidos = [...(planoCLC.desconhecidos || []), ...(planoPLC.desconhecidos || [])];
+    if (desconhecidos.length) {
+      toast('A matriz contém conteúdos que não foram encontrados na biblioteca.');
+      return;
+    }
+    if (!planoCLC.novos.length && !planoPLC.novos.length) {
+      const indisponiveis = [...(planoCLC.indisponiveis || []), ...(planoPLC.indisponiveis || [])];
+      toast(indisponiveis.length
+        ? 'Os conteúdos que faltam já foram distribuídos. Para repeti-los, adicione novas ocorrências manualmente.'
+        : 'As combinações predefinidas desta linha já estão completas.');
+      return;
+    }
+
+    registrarHistorico();
+    aplicarPlano('CLC', aulaAlvo, planoCLC);
+    aplicarPlano('PLC', aulaAlvo, planoPLC);
+    STATE().aulaFocada = null;
+    STATE().itemSelecionado = null;
+    salvar();
+    renderBiblioteca();
+    renderGrade();
+    atualizarMatches();
+    const indisponiveis = [...(planoCLC.indisponiveis || []), ...(planoPLC.indisponiveis || [])].length;
+    const aviso = indisponiveis ? ' · ' + indisponiveis + ' conteúdo(s) já usado(s) não foram repetidos' : '';
+    const deslocamento = aulaAlvo !== aula ? ' · deslocado para a Aula ' + (aulaAlvo + 1) : '';
+    toast('Par aplicado conforme a matriz (+' + planoCLC.novos.length + '/+' + planoPLC.novos.length + ')' + deslocamento + aviso);
+    return;
+  }
+
+  const compartilhado = temaDoPar(aula);
+  if (!compartilhado.tema) {
+    toast('Não foi possível identificar um tema compartilhado para o par.');
+    return;
+  }
+  const planoCLC = planejarCombinacao('CLC', aula, {
+    temaAncora: compartilhado.tema,
+    origemTema: compartilhado.origem
+  });
+  const idsCLC = new Set([
+    ...STATE().aulas.CLC[aula].map(inst => inst.itemId),
+    ...planoCLC.novos.map(it => it.id)
+  ]);
+  const planoPLC = planejarCombinacao('PLC', aula, {
+    temaAncora: compartilhado.tema,
+    origemTema: compartilhado.origem,
+    idsEvitar: idsCLC
+  });
+
+  if (!planoCLC.novos.length && !planoPLC.novos.length) {
+    toast('Não há novos conteúdos disponíveis para completar este par.');
+    return;
+  }
+  registrarHistorico();
+  aplicarPlano('CLC', aula, planoCLC);
+  aplicarPlano('PLC', aula, planoPLC);
+  STATE().aulaFocada = null;
+  STATE().itemSelecionado = null;
+  salvar();
+  renderBiblioteca();
+  renderGrade();
+  atualizarMatches();
+  const nomeTema = NOMES_TEMAS()[compartilhado.tema] || compartilhado.tema;
+  toast('Par CLC–PLC aplicado — ' + nomeTema + ' (+' + planoCLC.novos.length + '/+' + planoPLC.novos.length + ')');
+}
+
+function atualizarMatches() {
+  document.querySelectorAll('.biblioteca .item').forEach(el => {
+    el.classList.remove('match', 'match-amber');
+  });
+
+  let itensReferencia = [];
+  let contextoAula = null;
+  const selecaoAtiva = STATE().itemSelecionado;
+
+  if (DRAGGING && DRAGGING.tipo === 'biblioteca') {
+    const it = getItem(DRAGGING.itemId);
+    if (it) itensReferencia.push(it);
+  } else if (selecaoAtiva) {
+    const it = getItem(selecaoAtiva.itemId);
+    if (it) itensReferencia.push(it);
+    if (selecaoAtiva.origem === 'aula') {
+      contextoAula = { curso: selecaoAtiva.curso, aula: selecaoAtiva.aula };
+    }
+  } else if (STATE().aulaFocada) {
+    contextoAula = { ...STATE().aulaFocada };
+    const { curso, aula } = contextoAula;
+    STATE().aulas[curso][aula].forEach(inst => {
+      const it = getItem(inst.itemId);
+      if (it) itensReferencia.push(it);
+    });
+  }
+
+  const idsReferencia = new Set(itensReferencia.map(i => i.id));
+  const refsIntermediarias = itensReferencia.filter(it => CAMADAS[it.cat] === 'intermediaria');
+  const esqueleto = ESQUELETO_MOD();
+
+  // Contexto exato de uma aula: a matriz manual prevalece.
+  // Focar uma aula vazia também revela discretamente suas associações possíveis.
+  if (esqueleto && contextoAula && (!selecaoAtiva || refsIntermediarias.length > 0)) {
+    const estrutura = estruturaDaAula(contextoAula.curso, contextoAula.aula);
+    const idsAssociados = idsDaEstrutura(estrutura);
+    if (idsAssociados.size) {
+      document.querySelectorAll('.biblioteca .item').forEach(el => {
+        const id = el.dataset.itemId;
+        if (idsReferencia.has(id) || !idsAssociados.has(id)) return;
+        const targetIt = getItem(id);
+        if (!targetIt) return;
+        const targetCamada = CAMADAS[targetIt.cat];
+        if (targetCamada === 'intermediaria') {
+          const podeMarcar = refsIntermediarias.length === 0 ||
+            refsIntermediarias.some(refIt => refIt.cat !== targetIt.cat);
+          if (podeMarcar) el.classList.add('match-amber');
+        } else if (targetCamada === 'inferior') {
+          el.classList.add('match');
+        }
+      });
+      return;
+    }
+  }
+
+  if (refsIntermediarias.length === 0) return;
+
+  // Item selecionado na biblioteca: associações por coocorrência na matriz manual.
+  if (esqueleto) {
+    document.querySelectorAll('.biblioteca .item').forEach(el => {
+      const id = el.dataset.itemId;
+      if (idsReferencia.has(id)) return;
+      const targetIt = getItem(id);
+      if (!targetIt) return;
+      const associado = refsIntermediarias.some(refIt => itensCoocorremNoEsqueleto(refIt.id, id));
+      if (!associado) return;
+      const targetCamada = CAMADAS[targetIt.cat];
+      if (targetCamada === 'intermediaria') {
+        const haRefOutraCategoria = refsIntermediarias.some(refIt =>
+          refIt.cat !== targetIt.cat && itensCoocorremNoEsqueleto(refIt.id, id)
+        );
+        if (haRefOutraCategoria) el.classList.add('match-amber');
+      } else if (targetCamada === 'inferior') {
+        el.classList.add('match');
+      }
+    });
+    return;
+  }
+
+  // Nos módulos com matriz exata, não há fallback temático: as afinidades vêm
+  // exclusivamente das combinações registradas na matriz definitiva.
+  if (esqueletoUsaCombinacoesExatas()) return;
+
+  // Módulos ainda sem matriz manual: manter afinidades temáticas anteriores.
+  const temasAcionados = new Set();
+  refsIntermediarias.forEach(it => {
+    if (it.temas) it.temas.forEach(t => temasAcionados.add(t));
+  });
+
+  document.querySelectorAll('.biblioteca .item').forEach(el => {
+    const id = el.dataset.itemId;
+    if (idsReferencia.has(id)) return;
+    const targetIt = getItem(id);
+    if (!targetIt || !targetIt.temas) return;
+    const targetCamada = CAMADAS[targetIt.cat];
+
+    if (targetCamada === 'intermediaria') {
+      const haRefOutraCategoria = refsIntermediarias.some(refIt =>
+        refIt.cat !== targetIt.cat &&
+        refIt.temas && refIt.temas.some(t => targetIt.temas.includes(t))
+      );
+      if (haRefOutraCategoria) el.classList.add('match-amber');
+    } else if (targetCamada === 'inferior') {
+      const compartilha = targetIt.temas.some(t => temasAcionados.has(t));
+      const ehBase = targetIt.temas.includes(TEMAS_MOD().BASE);
+      if (compartilha || ehBase) el.classList.add('match');
+    }
+  });
+}
+
+
+
+/* =========================================================================
+   BUSCA
+   ========================================================================= */
+function aplicarBuscaBiblioteca() {
+  const campo = document.getElementById('busca');
+  const q = campo ? campo.value.toLowerCase().trim() : '';
+  document.querySelectorAll('.biblioteca .item').forEach(el => {
+    const txt = el.textContent.toLowerCase();
+    if (!q || txt.includes(q)) el.classList.remove('hidden-search');
+    else el.classList.add('hidden-search');
+  });
+}
+
+document.getElementById('busca').addEventListener('input', aplicarBuscaBiblioteca);
+
+/* =========================================================================
+   AÇÕES DE TOPO
+   ========================================================================= */
+function serializarAulasParaExportacao() {
+  const saida = { CLC:[], PLC:[] };
+  CURSOS.forEach(curso => {
+    saida[curso] = STATE().aulas[curso].map(aulaItens => aulaItens.map(inst => ({
+      instanceId: inst.instanceId,
+      itemId: refEscopada(inst.itemId)
+    })));
+  });
+  return saida;
+}
+
+function exportarJSON() {
+  const codigo = moduloAtivo;
+  const codigoFS = codigo.replace('.', '_');
+  const dados = {
+    formato: 'organizador-progressao-curricular',
+    versao: 5,
+    gerado: new Date().toISOString(),
+    modulo: codigo,
+    aulas: serializarAulasParaExportacao(),
+    customItems: STATE().customItems.map(item => ({
+      ...item,
+      id: refEscopada(item.id),
+      label: textoSemHTML(item.label)
+    })),
+    legivel: gerarResumoTexto()
+  };
+  const blob = new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'progressao_' + codigoFS + '_' + new Date().toISOString().slice(0,10) + '.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 0);
+  toast('Módulo ' + codigo + ' exportado em formato v5');
+}
+
+function gerarResumoTexto() {
+  const out = [];
+  const grupos = [
+    ['Propósitos', new Set(['prop'])],
+    ['Gêneros', new Set(['genre'])],
+    ['Recursos linguísticos', new Set(['lexico','prag','fon'])]
+  ];
+  CURSOS.forEach(curso => {
+    out.push('=== ' + curso + ' ===');
+    STATE().aulas[curso].forEach((items, i) => {
+      out.push('\nAula ' + (i + 1) + ':');
+      const autonomos = items.map(inst => getItem(inst.itemId))
+        .filter(it => it && it.cat === 'autonomo')
+        .map(it => textoSemHTML(it.label));
+      if (autonomos.length) {
+        out.push('  Aula autônoma: ' + autonomos.join('; '));
+        return;
+      }
+      grupos.forEach(([titulo, categorias]) => {
+        const rotulos = items.map(inst => getItem(inst.itemId))
+          .filter(it => it && categorias.has(it.cat))
+          .map(it => textoSemHTML(it.label));
+        out.push('  ' + titulo + ': ' + (rotulos.length ? rotulos.join('; ') : '—'));
+      });
+    });
+    out.push('');
+  });
+  return out.join('\n');
+}
+
+function validarEPrepararImportacao(dados, moduloDestino) {
+  if (!dados || typeof dados !== 'object') throw new Error('Estrutura JSON ausente.');
+  if (!MODULOS_DISPONIVEIS.includes(dados.modulo)) throw new Error('Módulo ausente ou desconhecido.');
+  if (dados.modulo !== moduloDestino) throw new Error('Módulo do arquivo diferente do módulo de destino.');
+  if (!dados.aulas || typeof dados.aulas !== 'object') throw new Error('Distribuição de aulas ausente.');
+
+  const refsCustomUsadas = new Set();
+  CURSOS.forEach(curso => {
+    const aulasCurso = Array.isArray(dados.aulas?.[curso]) ? dados.aulas[curso] : [];
+    aulasCurso.forEach(aulaItens => (Array.isArray(aulaItens) ? aulaItens : []).forEach(inst => {
+      try {
+        const id = idLocalDaRef(inst && inst.itemId, moduloDestino);
+        if (id.startsWith('C_')) refsCustomUsadas.add(id);
+      } catch(e) {}
+    }));
+  });
+
+  const promocoesIdsA11 = new Map([
+    ['C_lexico_a5b6a986-6914-49a2-8dd0-066e8c872ae5', 'L19'],
+    ['C_genre_fd07ee19-e1d9-463a-9a54-9254093c3af5', 'G15'],
+    ['C_prop_dac5823c-48c4-40be-8698-450752dd440d', 'P10'],
+    ['C_lexico_2fad34df-4c64-4f82-9a54-37662831703d', 'L20'],
+    ['C_prop_390f5866-d23c-45c6-8300-51902e29f7e9', 'P11'],
+    ['C_genre_a061f47b-fcc7-4157-99f3-8caa734fec49', 'G16'],
+    ['C_genre_e58de265-105e-4a53-9694-692417836028', 'G17'],
+    ['C_prag_110523e3-4dbc-4507-90ef-cec3650f69de', 'PR05'],
+    ['C_prag_ce0c77f6-ece9-4c16-b619-503d05fca999', 'PR06'],
+    ['C_prag_3304420d-095a-43ca-90c8-7813dd2f4d36', 'PR07'],
+    ['C_prop_d0bfed71-e315-4e28-9568-1cc43a80a8dc', 'P12'],
+    ['C_genre_4c11eaa4-dc1c-4b53-8b2d-152cff755eee', 'G18'],
+    ['C_lexico_ed73d183-e75a-48b5-a358-fd76725d513a', 'L21'],
+    ['C_lexico_c5b3124d-933e-4bf5-9a51-782d6a3446b0', 'L22'],
+    ['C_prop_f0b259a1-615c-45ee-8d1c-e8bf4427ef7e', 'P15'],
+    ['C_lexico_033b0af9-2966-491e-b64e-ef34b33d8732', 'L23'],
+    ['C_genre_1b8da097-9488-43fc-a238-fe37411da3aa', 'G19'],
+    ['C_lexico_0d9471c6-4918-4163-a410-76120a0fc197', 'L24'],
+    ['C_prop_ea0e39b2-7910-4036-954c-be8aaf0c64e0', 'P16'],
+    ['C_lexico_4ba71667-9de8-41a2-a715-26b1083b9556', 'L25'],
+    ['C_prop_255d957c-599e-4db0-aed1-33ccf8f7ac07', 'P13'],
+    ['C_genre_8ebc8aea-5846-48f7-89b2-15707b8d32b9', 'G14'],
+    ['C_lexico_2121da38-aba0-45be-b078-63b40e8f1028', 'L26'],
+    ['C_lexico_75c926b0-4905-44cc-bb94-9c0f3fbf7375', 'L18'],
+    ['C_lexico_b5547770-57e8-4fff-845e-e6c2103646d4', 'L27'],
+    ['C_prop_66b0b8a8-12ac-4178-a80f-e736cd48437f', 'P17'],
+    ['C_genre_59041116-de80-4793-8ea4-d08565e0c37a', 'G20']
+  ]);
+
+  const promocoesA11 = new Map([
+    ['prop|conhecer o espaço lusófono', 'P09'],
+    ['prop|identificar informações', 'P10'],
+    ['prop|interpretar gestos e sinais de interação', 'P11'],
+    ['prop|apresentar informações', 'P12'],
+    ['prop|identificar e apresentar elementos de festas e celebrações', 'P13'],
+    ['prop|falar da agenda pessoal', 'P14'],
+    ['prop|comparar formas de organização do cotidiano', 'P15'],
+    ['prop|descrever e comparar práticas cotidianas', 'P16'],
+    ['prop|escolher um programa cultural', 'P17'],
+    ['genre|relato de celebração', 'G14'],
+    ['genre|texto informativo breve', 'G15'],
+    ['genre|vídeo curto', 'G17'],
+    ['genre|infográfico de horários e atividades', 'G18'],
+    ['genre|programação cultural', 'G20'],
+    ['lexico|quero + infinitivo (quero conhecer, quero visitar)', 'L19'],
+    ['lexico|siglas frequentes (rg, cpf, cnh)', 'L20'],
+    ['lexico|léxico: momentos do dia', 'L21'],
+    ['lexico|léxico: refeições', 'L22'],
+    ['lexico|léxico: horários sociais e de lazer', 'L23'],
+    ['lexico|léxico de alimentação, estudo, trabalho, deslocamento e lazer', 'L24'],
+    ['lexico|expressões para apontar semelhanças e diferenças: também, mas, diferente', 'L25'],
+    ['lexico|léxico: música, dança, roupas, comidas', 'L26'],
+    ['lexico|léxico: cores', 'L18'],
+    ['lexico|adjetivos avaliativos simples', 'L27'],
+    ['prag|gestualidade em respostas breves', 'PR05'],
+    ['prag|expressões verbais associadas a reações: sim, não, talvez, tudo bem, claro', 'PR06'],
+    ['prag|entonação e gestualidade em reações breves', 'PR07'],
+    ['autonomo|avaliação', 'AUTO_AVALIACAO'],
+    ['autonomo|evento', 'AUTO_EVENTO']
+  ]);
+  const promocoesIdsB11 = new Map([
+    ['C_prop_4bc32797-d927-4338-86ba-35a97d5aa2a2', 'P08'],
+    ['C_genre_95762278-092f-4a2f-825f-d7710cf9ad75', 'G12'],
+    ['C_genre_f30410dc-0886-4ae8-8b46-39273aba0ebe', 'G09'],
+    ['C_genre_b35dc2fd-faff-464c-8bec-9de64dc015ee', 'G10'],
+    ['C_prag_91362d32-4ba6-45cb-a245-27bd366404dc', 'PR04'],
+    ['C_lexico_b2b18ef1-5e6a-4984-85a3-6a2bed46774b', 'L10'],
+    ['C_genre_a47f6e19-1648-482f-91dc-e812c46efefd', 'G11'],
+    ['C_prop_55e427a3-007b-4a66-ae50-e877c6d56d25', 'P09'],
+    ['C_lexico_932d67e3-3746-4e5a-afa3-787585a5d8f7', 'L11'],
+    ['C_prop_6f6a03d0-7b0e-40a9-b680-586338e8b237', 'P10'],
+    ['C_prop_81610eaf-e54c-42e0-8de2-d05107e08ec0', 'P11'],
+    ['C_prop_b38c4062-4ca3-4a8f-9b07-5daaa412cc48', 'P12'],
+    ['C_prag_dabfaef6-5465-4e8f-bf53-ea110ac0561a', 'PR05'],
+    ['C_prop_7c577454-96bc-479e-b0fc-7958c4eb839a', 'P13'],
+    ['C_prag_8612ca6a-0db2-48ae-bdf6-51fa7cc3c612', 'PR06'],
+    ['C_prag_2729f7e4-082f-490c-a29b-b1aed9bd6d37', 'PR07']
+  ]);
+
+  const promocoesB11 = new Map([
+    ['prop|analisar imagens e enquadramentos do brasil na mídia', 'P08'],
+    ['prop|comparar práticas culturais', 'P09'],
+    ['prop|reconhecer representações sociais', 'P10'],
+    ['prop|comentar uma produção artística', 'P11'],
+    ['prop|apresentar a trajetória e o posicionamento de uma pessoa entrevistada', 'P12'],
+    ['prop|interpretar humor e ironia como formas de crítica social', 'P13'],
+    ['genre|notícia curta (previsões, projeções)', 'G09'],
+    ['genre|texto de opinião', 'G10'],
+    ['genre|quadro', 'G11'],
+    ['genre|capa de mídia', 'G12'],
+    ['lexico|marcadores de comparação e avaliação: enquanto, ao contrário de, do mesmo modo, semelhante, diferente, mais/menos', 'L10'],
+    ['lexico|concordância, discordância e atenuação: concordo em parte, entendo o ponto, no entanto, não vejo dessa forma', 'L11'],
+    ['prag|marcas de ponto de vista e modalização: segundo o texto, o autor considera que, parece, sugere, apresenta como, critica, valoriza.', 'PR04'],
+    ['prag|marcadores de trajetória: origem, formação, carreira, obra, influência, território, no início, depois, atualmente.', 'PR05'],
+    ['prag|duplo sentido e implícito', 'PR06'],
+    ['prag|estruturas como a charge critica…, o humor resulta de…, isso sugere que….', 'PR07'],
+    ['autonomo|avaliação', 'AUTO_AVALIACAO'],
+    ['autonomo|evento', 'AUTO_EVENTO']
+  ]);
+
+  const idsPromovidos = new Map();
+  const customItems = [];
+  if (Array.isArray(dados.customItems)) {
+    dados.customItems.forEach(itemBruto => {
+      const item = normalizarCustomItem(itemBruto, moduloDestino);
+      if (!item) return;
+      if (MODULOS[moduloDestino]?.ESQUELETO && !refsCustomUsadas.has(item.id)) return;
+      const chave = item.cat + '|' + textoSemHTML(item.label).toLocaleLowerCase('pt-BR');
+      const mapaIds = moduloDestino === 'A1.1' ? promocoesIdsA11
+        : moduloDestino === 'B1.1' ? promocoesIdsB11 : null;
+      const mapaRotulos = moduloDestino === 'A1.1' ? promocoesA11
+        : moduloDestino === 'B1.1' ? promocoesB11 : null;
+      const idBase = mapaIds?.get(item.id) || mapaRotulos?.get(chave) || null;
+      if (idBase) idsPromovidos.set(item.id, idBase);
+      else customItems.push(item);
+    });
+  }
+  const idsConhecidos = new Set([
+    ...MODULOS[moduloDestino].ITEMS.map(it => it.id),
+    ...ITENS_AUTONOMOS_BASE.map(it => it.id),
+    ...customItems.map(it => it.id)
+  ]);
+
+  const aulas = { CLC:[], PLC:[] };
+  CURSOS.forEach(curso => {
+    if (!Array.isArray(dados.aulas[curso]) || dados.aulas[curso].length !== NUM_AULAS) {
+      throw new Error('O curso ' + curso + ' deve conter exatamente ' + NUM_AULAS + ' aulas.');
+    }
+    const autonomosBaseVistos = new Set();
+    aulas[curso] = dados.aulas[curso].map((aulaItens, indice) => {
+      if (!Array.isArray(aulaItens)) throw new Error('Aula ' + (indice + 1) + ' de ' + curso + ' inválida.');
+      const vistos = new Set();
+      return aulaItens.map(inst => {
+        const itemIdOriginal = idLocalDaRef(inst && inst.itemId, moduloDestino);
+        const itemId = idsPromovidos.get(itemIdOriginal) || itemIdOriginal;
+        if (!idsConhecidos.has(itemId)) throw new Error('Conteúdo desconhecido na importação: ' + itemIdOriginal);
+        if (vistos.has(itemId)) return null;
+        if (['AUTO_AVALIACAO','AUTO_EVENTO'].includes(itemId)) {
+          if (autonomosBaseVistos.has(itemId)) return null;
+          autonomosBaseVistos.add(itemId);
+        }
+        vistos.add(itemId);
+        return {
+          instanceId: novoId(),
+          itemId
+        };
+      }).filter(Boolean);
+    });
+  });
+
+  return { aulas: normalizarAulas(aulas), customItems };
+}
+
+function importarJSON() {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'application/json,.json';
+  input.onchange = e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const dados = JSON.parse(ev.target.result);
+        const moduloArquivo = dados && dados.modulo;
+        if (!MODULOS_DISPONIVEIS.includes(moduloArquivo)) throw new Error('O arquivo não identifica um módulo válido.');
+
+        if (moduloArquivo !== moduloAtivo) {
+          const trocar = confirm(
+            'Este arquivo pertence ao módulo ' + moduloArquivo + ', e não ao ' + moduloAtivo + '.\n\n' +
+            'OK: trocar para ' + moduloArquivo + ' e continuar.\nCancelar: interromper a importação.'
+          );
+          if (!trocar) return;
+          trocarModulo(moduloArquivo);
+        }
+
+        const preparado = validarEPrepararImportacao(dados, moduloAtivo);
+        const total = CURSOS.reduce((soma, curso) =>
+          soma + preparado.aulas[curso].reduce((n, aulaItens) => n + aulaItens.length, 0), 0);
+        const confirmar = confirm(
+          'Arquivo validado para ' + moduloAtivo + '.\n' +
+          total + ' conteúdos distribuídos e ' + preparado.customItems.length + ' conteúdos próprios.\n\n' +
+          'Substituir os dados atuais deste módulo?'
+        );
+        if (!confirmar) return;
+
+        registrarHistorico();
+        STATE().aulas = preparado.aulas;
+        STATE().customItems = preparado.customItems;
+        STATE().aulaFocada = null;
+        STATE().itemSelecionado = null;
+        salvar();
+        renderBiblioteca();
+        renderGrade();
+        atualizarMatches();
+        toast('Importação segura concluída em ' + moduloAtivo);
+      } catch(err) {
+        console.error(err);
+        alert('Não foi possível importar o arquivo.\n\n' + (err.message || 'Estrutura inválida.'));
+      }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
+
+function imprimir() {
+  window.print();
+}
+
+function resetarTudo() {
+  if (!confirm('Tem certeza? Isso apagará a distribuição e os conteúdos próprios APENAS do módulo ' + moduloAtivo + '. Os outros módulos permanecem intactos.')) return;
+  registrarHistorico();
+  STATE().aulas = {
+    CLC: Array.from({length: NUM_AULAS}, () => []),
+    PLC: Array.from({length: NUM_AULAS}, () => [])
+  };
+  STATE().customItems = [];
+  STATE().aulaFocada = null;
+  STATE().itemSelecionado = null;
+  salvar();
+  renderBiblioteca();
+  renderGrade();
+  toast('Módulo ' + moduloAtivo + ' reiniciado');
+}
+
+/* =========================================================================
+   ABAS / TROCA DE MÓDULO
+   ========================================================================= */
+function renderAbas() {
+  document.querySelectorAll('.aba[data-mod]').forEach(b => {
+    b.classList.toggle('ativa', b.dataset.mod === moduloAtivo);
+  });
+}
+
+function atualizarCabecalho() {
+  const mod = MOD();
+  document.getElementById('top-code').textContent = mod.codigo;
+  const sub = document.getElementById('top-subtitulo');
+  if (sub) sub.textContent = mod.titulo + ' · 2 × 15h · 10 aulas por curso';
+  const bibSub = document.getElementById('bib-sub');
+  if (bibSub) bibSub.textContent = mod.codigo + ' · conteúdos ainda disponíveis';
+  const titulo = document.getElementById('modulo-titulo');
+  const eixo = document.getElementById('modulo-eixo');
+  const percurso = document.getElementById('modulo-percurso');
+  if (titulo) titulo.textContent = mod.titulo;
+  if (eixo) eixo.textContent = mod.eixo || '—';
+  if (percurso) percurso.textContent = PERCURSO_MODULOS[mod.codigo] || '—';
+  document.title = 'Organizador da Progressão ' + mod.codigo + ' — Leitorado Guimarães Rosa · v8.12';
+}
+
+function trocarModulo(chave) {
+  if (!MODULOS_DISPONIVEIS.includes(chave) || chave === moduloAtivo) return;
+  // Limpar interações transientes ao trocar
+  DRAGGING = null;
+  moduloAtivo = chave;
+  try { localStorage.setItem('progressao_modulo_ativo', moduloAtivo); } catch(e){}
+  renderAbas();
+  atualizarCabecalho();
+  renderBiblioteca();
+  renderGrade();
+  atualizarMatches();
+  atualizarBotoesHistorico();
+  toast('Módulo ' + chave + ' ativo');
+}
+
+
+
+function validarIntegridadeMatrizDefinitiva(codigo, quantidadeEsperada) {
+  const mod = MODULOS[codigo];
+  const problemas = [];
+  if (!mod?.ESQUELETO) return problemas;
+  const idsBase = new Set(mod.ITEMS.map(it => it.id));
+  const idsMatriz = new Set();
+  ['CLC','PLC'].forEach(curso => {
+    const seq = mod.ESQUELETO?.sequencias?.[curso] || [];
+    if (seq.length !== quantidadeEsperada) {
+      problemas.push(curso + ': a matriz deve ter ' + quantidadeEsperada + ' combinações curriculares.');
+    }
+    seq.forEach((estrutura, indice) => {
+      const ids = idsOrdenadosDaEstrutura(estrutura);
+      if (!(estrutura.principal?.prop || []).length) problemas.push(curso + ' ' + (indice + 1) + ': propósito ausente.');
+      if (!(estrutura.principal?.genre || []).length) problemas.push(curso + ' ' + (indice + 1) + ': gênero ausente.');
+      ids.forEach(id => {
+        idsMatriz.add(id);
+        if (!idsBase.has(id)) problemas.push(curso + ' ' + (indice + 1) + ': conteúdo inexistente ' + id + '.');
+      });
+    });
+  });
+  mod.ITEMS.forEach(it => {
+    if (!idsMatriz.has(it.id)) problemas.push('Conteúdo fora da matriz: ' + it.id + '.');
+  });
+  if (problemas.length) console.error('Diagnóstico ' + codigo + ':', problemas);
+  else console.info('Diagnóstico ' + codigo + ': matriz íntegra, ' + quantidadeEsperada + ' combinações por curso e nenhum conteúdo excedente.');
+  return problemas;
+}
+
+function validarIntegridadeMatrizesDefinitivas() {
+  return {
+    'A1.1': validarIntegridadeMatrizDefinitiva('A1.1', 8),
+    'B1.1': validarIntegridadeMatrizDefinitiva('B1.1', 6)
+  };
+}
+window.validarIntegridadeMatrizesDefinitivas = validarIntegridadeMatrizesDefinitivas;
+
+/* =========================================================================
+   INICIALIZAÇÃO
+   ========================================================================= */
+document.addEventListener('keydown', e => {
+  const alvoEditavel = e.target && (e.target.matches('input, textarea, select') || e.target.isContentEditable);
+  if (alvoEditavel) return;
+  const modificador = e.ctrlKey || e.metaKey;
+  if (!modificador) return;
+  const tecla = e.key.toLowerCase();
+  if (tecla === 'z' && e.shiftKey) {
+    e.preventDefault();
+    refazer();
+  } else if (tecla === 'z') {
+    e.preventDefault();
+    desfazer();
+  } else if (tecla === 'y') {
+    e.preventDefault();
+    refazer();
+  }
+});
+
+carregar();
+validarIntegridadeMatrizesDefinitivas();
+renderAbas();
+atualizarCabecalho();
+renderBiblioteca();
+renderGrade();
+
+</script>
+
+</body>
+</html>
+
