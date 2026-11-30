@@ -25,7 +25,7 @@ Cobre os seis módulos do DU (A1.1 a B1.2), com matrizes curriculares definidas 
 
  Esta ferramenta – código, interface, arquitetura conceitual e base de dados – foi desenvolvida por **Teurra Fernandes Vailatti** (Programa Leitorados Guimarães Rosa / Ministério das Relações Exteriores do Brasil), no Département d'Études Lusophones da Université Jean Moulin Lyon 3, entre 2024 e 2026.
 
- A ferramenta integra duas camadas: o software (HTML, CSS, JavaScript) e a arquitetura curricular (o sistema das seis dimensões, os eixos transversais, a categorização dos recursos linguísticos, a base de itens da "biblioteca de conteúdos" e o sistema de afinidades).
+ Tessitura integra duas camadas: o software (HTML, CSS, JavaScript) e a arquitetura curricular — o sistema das seis dimensões (sociocultural, propósitos comunicativos, gêneros discursivos, recursos léxico-gramaticais, pragmático-discursivos e fonético-fonológicos), os dois eixos transversais (*Diversidade, vozes e representações* e *Circulação, vínculos e participação social*), a hierarquia essencial/ampliação/sensibilização, a base de itens da "biblioteca de conteúdos" dos seis módulos (A1.1 a B1.2) e o sistema de afinidades temáticas.
 
  ### 2. Como você pode usar esta ferramenta
 
@@ -79,7 +79,7 @@ Cobre os seis módulos do DU (A1.1 a B1.2), com matrizes curriculares definidas 
 
  Se você usar a ferramenta em suas aulas, comunicações ou publicações, cite da seguinte forma:
 
- VAILATTI, Teurra Fernandes. Organizador de Progressão Curricular: ferramenta digital de planejamento docente para o ensino de português como língua estrangeira. Lyon: Leitorado Guimarães Rosa, Université Jean Moulin Lyon 3, 2026. Disponível em: https://github.com/teurravailatti/organizador-progressao-curricular. Acesso em: [data].
+ VAILATTI, Teurra Fernandes. **Tessitura: organizador de progressão curricular** — ferramenta digital de planejamento docente para o ensino de português como língua estrangeira. Lyon: Programa Leitorados Guimarães Rosa, Université Jean Moulin Lyon 3, 2024–2026. Disponível em: https://github.com/teurravailatti/organizador-progressao-curricular. Acesso em: [data].
 
 
 
@@ -91,7 +91,7 @@ Cobre os seis módulos do DU (A1.1 a B1.2), com matrizes curriculares definidas 
 
 
 
-   Lyon, 04 de maio de 2026.
+   Lyon, dezembro de 2026.
 
 
 
