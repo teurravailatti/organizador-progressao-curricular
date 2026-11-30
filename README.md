@@ -1,6 +1,6 @@
-# ORGANIZADOR DE PROGRESSÃO CURRICULAR
+# TESSITURA
 
-**Ferramenta digital de planejamento docente**
+**Organizador de Progressão Curricular** · ferramenta digital de planejamento docente
 
 DU de Langue et Cultures Brésilienne et Portugaise · Université Jean Moulin Lyon 3
 
@@ -8,7 +8,7 @@ DU de Langue et Cultures Brésilienne et Portugaise · Université Jean Moulin L
 
 ## Versão atual
 
-**v9.0** · `organizador_progressao_A1-A2-B1_v9.html`
+**Tessitura v9.0** · `organizador_progressao_A1-A2-B1_v9.html`
 
 Abrir a ferramenta no navegador, sem instalar nada:
 https://teurravailatti.github.io/organizador-progressao-curricular/organizador_progressao_A1-A2-B1_v9.html
