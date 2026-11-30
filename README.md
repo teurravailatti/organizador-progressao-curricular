@@ -6,6 +6,17 @@ DU de Langue et Cultures Brésilienne et Portugaise · Université Jean Moulin L
 
 ---
 
+## Versão atual
+
+**v9.0** · `organizador_progressao_A1-A2-B1_v9.html`
+
+Abrir a ferramenta no navegador, sem instalar nada:
+https://teurravailatti.github.io/organizador-progressao-curricular/organizador_progressao_A1-A2-B1_v9.html
+
+Cobre os seis módulos do DU (A1.1 a B1.2), com matrizes curriculares definidas para A1.1, A1.2, A2.1 e B1.1. Os arquivos v6, v7 e v8 são versões anteriores, mantidas como registro histórico.
+
+---
+
 ## MENÇÃO DE AUTORIA E LICENÇA
 
 
